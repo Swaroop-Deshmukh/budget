@@ -1,0 +1,1909 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BharatBudget AI — Sovereign Budget Intelligence Platform</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700;800&family=Source+Sans+3:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
+<style>
+:root {
+  --navy: #0B1F3A;
+  --navy-mid: #142850;
+  --navy-light: #1A3A6B;
+  --saffron: #FF8C00;
+  --saffron-light: #FFA733;
+  --saffron-pale: #FFF3E0;
+  --green-india: #138808;
+  --green-light: #E8F5E9;
+  --white: #FFFFFF;
+  --off-white: #F7F8FC;
+  --border: #D8E2EE;
+  --text-dark: #0B1F3A;
+  --text-mid: #4A5568;
+  --text-light: #718096;
+  --success: #2E7D32;
+  --warning: #E65100;
+  --info: #0D47A1;
+  --card-shadow: 0 2px 16px rgba(11,31,58,0.08);
+  --gold: #C9931A;
+  --red-alert: #C62828;
+  --purple: #6A1B9A;
+  --teal: #00838F;
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{font-family:'Source Sans 3',sans-serif;background:var(--off-white);color:var(--text-dark);font-size:15px;line-height:1.6;}
+h1,h2,h3,h4{font-family:'Playfair Display',serif;color:var(--navy);}
+
+/* ─── TOPBAR ─── */
+.topbar{background:var(--navy);padding:6px 32px;display:flex;align-items:center;justify-content:space-between;border-bottom:3px solid var(--saffron);}
+.topbar-left{display:flex;align-items:center;gap:16px;}
+.emblem{width:40px;height:40px;}
+.topbar-title strong{font-family:'Playfair Display',serif;font-size:18px;color:#fff;display:block;letter-spacing:.5px;}
+.topbar-title span{font-size:11px;color:#A0B4C8;letter-spacing:1.5px;text-transform:uppercase;}
+.topbar-right{display:flex;align-items:center;gap:12px;}
+.topbar-badge{background:rgba(255,140,0,0.2);border:1px solid var(--saffron);color:var(--saffron-light);font-size:11px;padding:3px 10px;border-radius:20px;letter-spacing:.5px;}
+.live-dot{width:8px;height:8px;background:#44C464;border-radius:50%;display:inline-block;animation:pulse 2s infinite;}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.4}}
+.topbar-live{color:#A0B4C8;font-size:12px;display:flex;align-items:center;gap:6px;}
+
+/* ─── NAV ─── */
+nav{background:var(--navy-mid);padding:0 32px;display:flex;gap:0;border-bottom:1px solid rgba(255,255,255,0.08);overflow-x:auto;}
+.nav-btn{background:none;border:none;color:#94AABF;font-family:'Source Sans 3',sans-serif;font-size:12.5px;font-weight:500;padding:13px 15px;cursor:pointer;border-bottom:3px solid transparent;transition:all .2s;white-space:nowrap;letter-spacing:.3px;display:flex;align-items:center;gap:6px;}
+.nav-btn:hover{color:#fff;background:rgba(255,255,255,0.04);}
+.nav-btn.active{color:var(--saffron-light);border-bottom-color:var(--saffron);}
+.nav-icon{font-size:13px;}
+
+/* ─── PAGES ─── */
+.page{display:none;padding:28px 32px 60px;min-height:calc(100vh - 110px);}
+.page.active{display:block;animation:fadeIn .3s ease;}
+@keyframes fadeIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+
+/* ─── SECTION HEADER ─── */
+.section-header{margin-bottom:24px;}
+.section-header h2{font-size:22px;margin-bottom:4px;}
+.section-header p{color:var(--text-mid);font-size:14px;}
+.breadcrumb{font-size:11px;color:var(--text-light);margin-bottom:8px;letter-spacing:.5px;text-transform:uppercase;}
+
+/* ─── CARDS ─── */
+.card{background:#fff;border-radius:10px;border:1px solid var(--border);padding:20px 24px;box-shadow:var(--card-shadow);}
+.card-sm{background:#fff;border-radius:10px;border:1px solid var(--border);padding:16px 20px;box-shadow:var(--card-shadow);}
+.card-title{font-size:13px;font-weight:600;color:var(--text-mid);text-transform:uppercase;letter-spacing:.8px;margin-bottom:12px;display:flex;align-items:center;justify-content:space-between;}
+.card-title .badge{font-size:10px;background:var(--saffron-pale);color:var(--warning);padding:2px 8px;border-radius:12px;text-transform:none;letter-spacing:0;font-weight:600;}
+.badge-blue{font-size:10px;background:#EBF5FF;color:#1A56DB;padding:2px 8px;border-radius:12px;text-transform:none;letter-spacing:0;font-weight:600;}
+
+/* ─── GRIDS ─── */
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:20px;}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;}
+.grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;}
+.grid5{display:grid;grid-template-columns:repeat(5,1fr);gap:14px;}
+
+/* ─── KPI ─── */
+.kpi{background:#fff;border-radius:10px;border:1px solid var(--border);padding:18px 20px;box-shadow:var(--card-shadow);position:relative;}
+.kpi-accent{width:4px;border-radius:4px;background:var(--saffron);position:absolute;left:0;top:0;bottom:0;border-radius:10px 0 0 10px;}
+.kpi-label{font-size:11px;color:var(--text-light);font-weight:600;text-transform:uppercase;letter-spacing:.8px;margin-bottom:8px;}
+.kpi-value{font-family:'Playfair Display',serif;font-size:26px;color:var(--navy);font-weight:700;margin-bottom:4px;}
+.kpi-value.green{color:var(--success);}
+.kpi-value.orange{color:var(--warning);}
+.kpi-value.red{color:var(--red-alert);}
+.kpi-sub{font-size:12px;color:var(--text-light);display:flex;align-items:center;gap:4px;}
+.up{color:#27AE60;}
+.down{color:#E53E3E;}
+
+/* ─── TAGS ─── */
+.tag{display:inline-block;font-size:11px;font-weight:600;padding:3px 10px;border-radius:20px;letter-spacing:.3px;}
+.tag-blue{background:#EBF5FF;color:#1A56DB;}
+.tag-green{background:#E8F5E9;color:#2E7D32;}
+.tag-orange{background:#FFF3E0;color:#E65100;}
+.tag-red{background:#FFEBEE;color:#C62828;}
+.tag-purple{background:#F3E5F5;color:#6A1B9A;}
+.tag-teal{background:#E0F7FA;color:#006064;}
+
+/* ─── BUTTONS ─── */
+.btn{display:inline-flex;align-items:center;gap:6px;padding:9px 18px;border-radius:6px;font-family:'Source Sans 3',sans-serif;font-size:13px;font-weight:600;cursor:pointer;border:none;transition:all .2s;}
+.btn-primary{background:var(--navy);color:#fff;}
+.btn-primary:hover{background:var(--navy-light);}
+.btn-saffron{background:var(--saffron);color:#fff;}
+.btn-saffron:hover{background:var(--saffron-light);}
+.btn-outline{background:#fff;color:var(--navy);border:1.5px solid var(--navy);}
+.btn-outline:hover{background:var(--navy);color:#fff;}
+.btn-red{background:var(--red-alert);color:#fff;}
+.btn-red:hover{background:#b71c1c;}
+.btn-green{background:var(--success);color:#fff;}
+.btn-green:hover{background:#1b5e20;}
+.btn-sm{padding:6px 14px;font-size:12px;}
+
+/* ─── TABLE ─── */
+.table-wrap{overflow-x:auto;}
+table{width:100%;border-collapse:collapse;font-size:13px;}
+thead th{background:#F0F4FA;color:var(--text-mid);font-weight:600;text-align:left;padding:11px 14px;font-size:12px;text-transform:uppercase;letter-spacing:.5px;border-bottom:2px solid var(--border);}
+tbody td{padding:11px 14px;border-bottom:1px solid #EDF0F7;color:var(--text-dark);}
+tbody tr:hover td{background:#FAFBFE;}
+tbody tr:last-child td{border-bottom:none;}
+
+/* ─── PROGRESS ─── */
+.progress-bar{height:8px;background:#E8EDF5;border-radius:4px;overflow:hidden;}
+.progress-fill{height:100%;border-radius:4px;transition:width 1s ease;}
+
+/* ─── ALERTS ─── */
+.alert{border-radius:8px;padding:12px 16px;font-size:13px;margin-bottom:16px;display:flex;align-items:flex-start;gap:10px;}
+.alert-info{background:#EBF5FF;border:1px solid #BFDBFE;color:#1A56DB;}
+.alert-warn{background:#FFF7ED;border:1px solid #FED7AA;color:#C2410C;}
+.alert-success{background:#F0FDF4;border:1px solid #BBF7D0;color:#166534;}
+.alert-red{background:#FFEBEE;border:1px solid #FFCDD2;color:#b71c1c;}
+
+/* ─── SUBTABS ─── */
+.subtabs{display:flex;gap:4px;background:#EDF0F7;border-radius:8px;padding:4px;margin-bottom:20px;flex-wrap:wrap;}
+.subtab{background:none;border:none;padding:8px 16px;border-radius:6px;font-family:'Source Sans 3',sans-serif;font-size:13px;font-weight:500;cursor:pointer;color:var(--text-mid);transition:all .2s;}
+.subtab.active{background:#fff;color:var(--navy);box-shadow:0 1px 4px rgba(0,0,0,.1);}
+
+/* ─── LEGEND ─── */
+.legend{display:flex;flex-wrap:wrap;gap:14px;margin-bottom:6px;}
+.legend-item{display:flex;align-items:center;gap:6px;font-size:12px;color:var(--text-mid);}
+.legend-dot{width:10px;height:10px;border-radius:2px;flex-shrink:0;}
+
+/* ─── CHART WRAP ─── */
+.chart-wrap{position:relative;width:100%;}
+
+/* ─── HERO ─── */
+.hero{background:linear-gradient(135deg,var(--navy) 0%,var(--navy-light) 60%,#0D3B6E 100%);color:#fff;border-radius:14px;padding:44px 48px;margin-bottom:28px;position:relative;overflow:hidden;}
+.hero::before{content:'';position:absolute;right:-60px;top:-60px;width:300px;height:300px;border-radius:50%;background:rgba(255,140,0,.08);}
+.hero::after{content:'';position:absolute;right:80px;bottom:-80px;width:200px;height:200px;border-radius:50%;background:rgba(255,140,0,.05);}
+.hero-badge{display:inline-flex;align-items:center;gap:8px;background:rgba(255,140,0,.15);border:1px solid rgba(255,140,0,.35);color:var(--saffron-light);padding:5px 14px;border-radius:20px;font-size:12px;font-weight:600;margin-bottom:18px;letter-spacing:.5px;}
+.hero h1{font-size:36px;font-weight:700;margin-bottom:12px;line-height:1.2;color:#fff;}
+.hero h1 span{color:var(--saffron-light);}
+.hero p{font-size:15px;color:#94AABF;max-width:600px;margin-bottom:28px;line-height:1.7;}
+.hero-actions{display:flex;gap:12px;flex-wrap:wrap;}
+.hero-stats{display:flex;gap:40px;margin-top:32px;padding-top:28px;border-top:1px solid rgba(255,255,255,.12);flex-wrap:wrap;}
+.hero-stat-value{font-family:'Playfair Display',serif;font-size:26px;font-weight:700;color:var(--saffron-light);}
+.hero-stat-label{font-size:11px;color:#7A8EA0;text-transform:uppercase;letter-spacing:.8px;margin-top:2px;}
+
+/* ─── SECTOR ROWS ─── */
+.sector-row{display:flex;align-items:center;gap:14px;padding:10px 0;border-bottom:1px solid #EDF0F7;}
+.sector-row:last-child{border-bottom:none;}
+.sector-name{min-width:140px;font-size:13px;font-weight:500;}
+.sector-bar-wrap{flex:1;display:flex;align-items:center;gap:10px;}
+.sector-bar-bg{flex:1;height:10px;background:#EDF2FB;border-radius:5px;overflow:hidden;}
+.sector-fill{height:100%;border-radius:5px;}
+.sector-pct{min-width:45px;text-align:right;font-size:13px;font-weight:600;color:var(--navy);}
+.sector-change{min-width:50px;text-align:right;font-size:12px;}
+
+/* ─── SLIDER / SCENARIO ─── */
+.scenario-sector{background:#fff;border:1px solid var(--border);border-radius:10px;padding:18px 22px;margin-bottom:12px;}
+.scenario-sector-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;}
+.scenario-sector-name{font-size:14px;font-weight:600;color:var(--navy);display:flex;align-items:center;gap:10px;}
+.scenario-values{display:flex;align-items:center;gap:12px;}
+.val-base{font-size:12px;color:var(--text-light);}
+.val-current{font-family:'JetBrains Mono',monospace;font-size:15px;font-weight:500;color:var(--navy);min-width:70px;text-align:right;}
+.val-delta{font-size:12px;font-weight:600;min-width:52px;text-align:right;}
+input[type=range]{width:100%;height:4px;border-radius:4px;outline:none;cursor:pointer;-webkit-appearance:none;background:#DDE4F0;}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:18px;height:18px;border-radius:50%;background:var(--navy);border:3px solid #fff;box-shadow:0 1px 4px rgba(0,0,0,.25);cursor:pointer;}
+
+/* ─── SIM RESULT ─── */
+.sim-result{background:linear-gradient(135deg,#0B1F3A,#142850);color:#fff;border-radius:12px;padding:24px 28px;margin-top:20px;}
+.sim-result h3{color:var(--saffron-light);font-size:14px;margin-bottom:16px;font-family:'Source Sans 3',sans-serif;font-weight:600;text-transform:uppercase;letter-spacing:.8px;}
+.sim-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;}
+.sim-item{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);border-radius:8px;padding:14px 16px;}
+.sim-item-label{font-size:11px;color:#7A9AAF;text-transform:uppercase;letter-spacing:.8px;margin-bottom:6px;}
+.sim-item-val{font-family:'Playfair Display',serif;font-size:22px;color:#fff;}
+.sim-item-val.positive{color:#6FCF97;}
+.sim-item-val.negative{color:#EB5757;}
+
+/* ─── RECOMMENDATION CARDS ─── */
+.rec-card{background:#fff;border-radius:10px;border:1px solid var(--border);padding:20px 24px;margin-bottom:16px;position:relative;overflow:hidden;}
+.rec-card::before{content:'';position:absolute;left:0;top:0;bottom:0;width:4px;border-radius:4px 0 0 4px;}
+.rec-card.high::before{background:#E53E3E;}
+.rec-card.medium::before{background:var(--saffron);}
+.rec-card.low::before{background:var(--success);}
+.rec-header{display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:10px;gap:12px;}
+.rec-title{font-size:15px;font-weight:600;color:var(--navy);}
+.rec-body{font-size:13px;color:var(--text-mid);line-height:1.65;margin-bottom:12px;}
+.rec-meta{display:flex;gap:12px;flex-wrap:wrap;}
+.rec-meta-item{font-size:12px;color:var(--text-light);display:flex;align-items:center;gap:5px;}
+
+/* ─── CITIZEN FLOW ─── */
+.transparency-banner{background:var(--green-light);border:1px solid #A5D6A7;border-radius:10px;padding:18px 22px;margin-bottom:20px;display:flex;align-items:center;gap:16px;}
+.transparency-banner-icon{font-size:28px;}
+.rupee-flow{display:flex;align-items:stretch;gap:0;margin:24px 0;}
+.flow-step{flex:1;text-align:center;position:relative;}
+.flow-step:not(:last-child)::after{content:'▶';position:absolute;right:-10px;top:50%;transform:translateY(-50%);color:var(--saffron);font-size:16px;z-index:2;}
+.flow-box{background:#fff;border:1px solid var(--border);border-radius:8px;padding:16px 10px;margin:0 14px;height:100%;}
+.flow-icon{font-size:22px;margin-bottom:8px;}
+.flow-label{font-size:11px;font-weight:600;color:var(--text-mid);text-transform:uppercase;letter-spacing:.5px;margin-bottom:4px;}
+.flow-value{font-family:'Playfair Display',serif;font-size:20px;color:var(--navy);}
+
+/* ─── MAP PLACEHOLDER ─── */
+.map-viz{background:linear-gradient(135deg,#0a1929,#0d2b4e);border-radius:12px;position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center;}
+.map-overlay{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 30%,rgba(255,140,0,.05),transparent 70%);}
+.map-dot{position:absolute;border-radius:50%;cursor:pointer;transition:transform .2s;}
+.map-dot:hover{transform:scale(1.4);}
+.map-tooltip{position:absolute;background:var(--navy);border:1px solid var(--saffron);color:#fff;font-size:11px;padding:8px 12px;border-radius:6px;pointer-events:none;display:none;z-index:10;white-space:nowrap;}
+.map-legend-item{display:flex;align-items:center;gap:6px;font-size:11px;color:#94AABF;}
+.map-legend-dot{width:10px;height:10px;border-radius:50%;}
+
+/* ─── HEATMAP CELLS ─── */
+.heatmap-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:3px;}
+.heatmap-cell{border-radius:4px;padding:8px 4px;text-align:center;cursor:pointer;transition:transform .15s;}
+.heatmap-cell:hover{transform:scale(1.08);}
+.heatmap-label{font-size:10px;color:#fff;font-weight:600;opacity:.9;}
+.heatmap-val{font-size:11px;color:rgba(255,255,255,.7);margin-top:2px;}
+
+/* ─── DVI MATRIX ─── */
+.dvi-grid{display:grid;grid-template-columns:1fr 1fr;gap:3px;}
+.dvi-cell{border-radius:6px;padding:14px;cursor:pointer;transition:all .2s;position:relative;}
+.dvi-cell:hover{transform:translateY(-2px);box-shadow:0 4px 12px rgba(0,0,0,.15);}
+.dvi-quadrant-label{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.8px;opacity:.7;margin-bottom:6px;}
+.dvi-cell-items{display:flex;flex-direction:column;gap:4px;}
+.dvi-item{font-size:11px;font-weight:600;padding:3px 8px;border-radius:4px;background:rgba(255,255,255,.2);color:#fff;}
+
+/* ─── PSU CARDS ─── */
+.psu-card{background:#fff;border:1px solid var(--border);border-radius:8px;padding:14px 16px;display:flex;align-items:center;justify-content:space-between;}
+.psu-name{font-size:13px;font-weight:600;color:var(--navy);}
+.psu-sector{font-size:11px;color:var(--text-light);}
+.psu-val{font-family:'JetBrains Mono',monospace;font-size:15px;font-weight:600;}
+.psu-change{font-size:12px;font-weight:600;}
+
+/* ─── CRISIS ─── */
+.crisis-banner{background:linear-gradient(135deg,#7f0000,#b71c1c);border-radius:12px;padding:24px 28px;margin-bottom:24px;border:2px solid #ef5350;}
+.crisis-title{font-size:22px;color:#fff;margin-bottom:8px;}
+.crisis-active-badge{background:#ef5350;color:#fff;font-size:11px;padding:3px 10px;border-radius:20px;font-weight:700;letter-spacing:.5px;display:inline-block;margin-bottom:12px;}
+.crisis-item{background:#fff;border:1px solid var(--border);border-radius:10px;padding:16px 20px;display:flex;align-items:center;gap:16px;margin-bottom:12px;}
+.crisis-icon{font-size:28px;width:48px;text-align:center;}
+.crisis-label{font-size:14px;font-weight:600;color:var(--navy);}
+.crisis-sub{font-size:12px;color:var(--text-light);}
+
+/* ─── GAZETTE ─── */
+.gazette-doc{background:#fff;border:1px solid var(--border);border-radius:10px;padding:20px 24px;margin-bottom:12px;display:flex;align-items:center;justify-content:space-between;}
+.gazette-icon{font-size:24px;width:44px;height:44px;background:#F0F4FA;border-radius:8px;display:flex;align-items:center;justify-content:center;}
+.gazette-title{font-size:14px;font-weight:600;color:var(--navy);}
+.gazette-meta{font-size:12px;color:var(--text-light);}
+.gazette-actions{display:flex;gap:8px;}
+
+/* ─── RANK TABLE ─── */
+.rank-badge{font-family:'JetBrains Mono',monospace;font-size:16px;font-weight:600;width:32px;height:32px;border-radius:50%;display:flex;align-items:center;justify-content:center;}
+.rank-1{background:#FFD700;color:#333;}
+.rank-2{background:#C0C0C0;color:#333;}
+.rank-3{background:#CD7F32;color:#fff;}
+.rank-n{background:#EDF0F7;color:var(--text-mid);}
+
+/* ─── AI CHAT ─── */
+.ai-chat{background:#fff;border:1px solid var(--border);border-radius:10px;overflow:hidden;}
+.ai-chat-header{background:var(--navy);padding:16px 20px;display:flex;align-items:center;gap:12px;}
+.ai-chat-title{color:#fff;font-size:14px;font-weight:600;}
+.ai-chat-sub{color:#7A9AAF;font-size:12px;}
+.ai-chat-body{padding:20px;height:280px;overflow-y:auto;display:flex;flex-direction:column;gap:12px;}
+.ai-msg{max-width:85%;padding:10px 14px;border-radius:10px;font-size:13px;line-height:1.6;}
+.ai-msg.bot{background:#F0F4FA;color:var(--text-dark);align-self:flex-start;border-radius:4px 10px 10px 10px;}
+.ai-msg.user{background:var(--navy);color:#fff;align-self:flex-end;border-radius:10px 4px 10px 10px;}
+.ai-chat-input{padding:12px 16px;border-top:1px solid var(--border);display:flex;gap:8px;}
+.ai-input-field{flex:1;border:1.5px solid var(--border);border-radius:8px;padding:9px 14px;font-family:'Source Sans 3',sans-serif;font-size:13px;outline:none;color:var(--text-dark);}
+.ai-input-field:focus{border-color:var(--navy);}
+
+/* ─── TICKER ─── */
+.ticker-wrap{background:var(--navy);border-radius:8px;padding:10px 16px;margin-bottom:20px;overflow:hidden;position:relative;}
+.ticker-label{font-size:10px;color:var(--saffron);font-weight:700;text-transform:uppercase;letter-spacing:1px;margin-bottom:6px;}
+.ticker-track{display:flex;gap:32px;animation:ticker 30s linear infinite;}
+@keyframes ticker{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.ticker-item{display:flex;align-items:center;gap:8px;white-space:nowrap;font-size:13px;color:#fff;}
+.ticker-name{font-weight:600;}
+.ticker-val{font-family:'JetBrains Mono',monospace;font-size:12px;}
+.ticker-chg{font-size:12px;font-weight:600;}
+
+/* ─── GONDIA / TRIBAL ─── */
+.tribal-zone{background:linear-gradient(135deg,#1b5e20,#2e7d32);border-radius:12px;padding:24px;color:#fff;margin-bottom:20px;}
+.tribal-zone h3{color:#a5d6a7;font-family:'Source Sans 3',sans-serif;font-weight:600;margin-bottom:8px;}
+.tribal-item{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);border-radius:8px;padding:14px 16px;margin-bottom:10px;}
+.tribal-item-name{font-size:13px;font-weight:600;color:#e8f5e9;}
+.tribal-item-stat{font-size:12px;color:#a5d6a7;margin-top:4px;}
+
+/* ─── FOOTER ─── */
+.footer-nav{background:var(--navy);color:#94AABF;padding:20px 32px;text-align:center;font-size:12px;margin-top:40px;}
+
+/* ─── RESPONSIVE ─── */
+@media(max-width:768px){
+  .grid4,.grid5{grid-template-columns:1fr 1fr;}
+  .grid3{grid-template-columns:1fr;}
+  .grid2{grid-template-columns:1fr;}
+  .sim-grid{grid-template-columns:1fr 1fr;}
+  .hero{padding:28px 24px;}
+  .hero h1{font-size:24px;}
+  .page{padding:20px 16px 40px;}
+  nav{padding:0 12px;}
+  .topbar{padding:8px 16px;}
+  .rupee-flow{flex-direction:column;}
+  .flow-step:not(:last-child)::after{content:'▼';right:50%;top:auto;bottom:-14px;transform:none;}
+}
+
+/* ─── SPECIAL ─── */
+.num-mono{font-family:'JetBrains Mono',monospace;}
+.section-divider{border:none;border-top:1px solid var(--border);margin:24px 0;}
+.info-row{display:flex;gap:8px;align-items:flex-start;padding:10px 0;border-bottom:1px solid #EDF0F7;}
+.info-row:last-child{border-bottom:none;}
+.info-dot{width:8px;height:8px;border-radius:50%;flex-shrink:0;margin-top:5px;}
+
+/* ─── GROWTH CLOCK ─── */
+.growth-clock{background:linear-gradient(135deg,#0B1F3A,#1a3a6b);border-radius:12px;padding:24px;display:grid;grid-template-columns:repeat(3,1fr);gap:16px;}
+.clock-item{text-align:center;}
+.clock-val{font-family:'JetBrains Mono',monospace;font-size:22px;font-weight:600;color:var(--saffron-light);}
+.clock-label{font-size:10px;color:#7A9AAF;text-transform:uppercase;letter-spacing:.8px;margin-top:4px;}
+
+/* ─── OPPORTUNITY COST ─── */
+.opp-cost-item{display:flex;align-items:center;justify-content:space-between;padding:10px 14px;border-radius:8px;margin-bottom:8px;background:#FFEBEE;border:1px solid #FFCDD2;}
+.opp-cost-item.gain{background:#E8F5E9;border-color:#A5D6A7;}
+.opp-cost-sector{font-size:13px;font-weight:600;color:var(--navy);}
+.opp-cost-val{font-family:'JetBrains Mono',monospace;font-size:14px;font-weight:600;}
+
+/* ─── REASONING BRIEF ─── */
+.xai-card{background:#fff;border:1px solid var(--border);border-radius:10px;padding:20px 24px;margin-bottom:16px;}
+.xai-header{display:flex;align-items:center;gap:12px;margin-bottom:14px;}
+.xai-icon{width:40px;height:40px;background:#EBF5FF;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:18px;}
+.xai-title{font-size:14px;font-weight:600;color:var(--navy);}
+.xai-sub{font-size:12px;color:var(--text-light);}
+.xai-factor{display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid #EDF0F7;}
+.xai-factor:last-child{border-bottom:none;}
+.xai-factor-name{min-width:160px;font-size:12px;color:var(--text-mid);font-weight:500;}
+.xai-factor-bar{flex:1;height:8px;background:#EDF2FB;border-radius:4px;overflow:hidden;}
+.xai-factor-fill{height:100%;border-radius:4px;}
+.xai-factor-pct{min-width:40px;text-align:right;font-size:12px;font-weight:600;color:var(--navy);}
+</style>
+</head>
+<body>
+
+<!-- TOPBAR -->
+<div class="topbar">
+  <div class="topbar-left">
+    <svg class="emblem" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <circle cx="20" cy="20" r="18" fill="none" stroke="#FF8C00" stroke-width="1.5"/>
+      <circle cx="20" cy="20" r="12" fill="none" stroke="#FF8C00" stroke-width="1"/>
+      <circle cx="20" cy="20" r="3" fill="#FF8C00"/>
+      <line x1="20" y1="8" x2="20" y2="32" stroke="#FF8C00" stroke-width="0.8"/>
+      <line x1="8" y1="20" x2="32" y2="20" stroke="#FF8C00" stroke-width="0.8"/>
+      <line x1="11.5" y1="11.5" x2="28.5" y2="28.5" stroke="#FF8C00" stroke-width="0.8"/>
+      <line x1="28.5" y1="11.5" x2="11.5" y2="28.5" stroke="#FF8C00" stroke-width="0.8"/>
+    </svg>
+    <div class="topbar-title">
+      <strong>BharatBudget AI</strong>
+      <span>Sovereign Budget Intelligence Platform — Ministry of Finance</span>
+    </div>
+  </div>
+  <div class="topbar-right">
+    <div class="topbar-live"><span class="live-dot"></span> Live Data</div>
+    <div class="topbar-badge">Union Budget 2024-25</div>
+  </div>
+</div>
+
+<!-- NAV -->
+<nav>
+  <button class="nav-btn active" onclick="showPage('home',this)"><span class="nav-icon">⌂</span> Sovereign Gateway</button>
+  <button class="nav-btn" onclick="showPage('command',this)"><span class="nav-icon">▦</span> Command Dashboard</button>
+  <button class="nav-btn" onclick="showPage('sandbox',this)"><span class="nav-icon">⚙</span> Scenario Sandbox</button>
+  <button class="nav-btn" onclick="showPage('ethno',this)"><span class="nav-icon">◉</span> Ethno-Geographic</button>
+  <button class="nav-btn" onclick="showPage('markets',this)"><span class="nav-icon">◈</span> Capital Markets</button>
+  <button class="nav-btn" onclick="showPage('crisis',this)"><span class="nav-icon">⚡</span> Crisis Control</button>
+  <button class="nav-btn" onclick="showPage('gazette',this)"><span class="nav-icon">✦</span> Gazette Bureau</button>
+</nav>
+
+<!-- ══════════════ PAGE 1: SOVEREIGN GATEWAY ══════════════ -->
+<div id="page-home" class="page active">
+  <div class="hero">
+    <div class="hero-badge">🇮🇳 Government of India — Official Sovereign Intelligence Platform</div>
+    <h1>India's <span>Budget Intelligence</span><br>Command Centre</h1>
+    <p>A sovereign-grade decision-support system enabling transparent, evidence-based allocation of public resources across sectors, states, and districts — powered by GIS mapping, AI/ML analytics, and real-time economic intelligence.</p>
+    <div class="hero-actions">
+      <button class="btn btn-saffron" onclick="showPage('command',document.querySelectorAll('.nav-btn')[1])">↗ Command Dashboard</button>
+      <button class="btn btn-outline" style="color:#fff;border-color:rgba(255,255,255,.4)" onclick="showPage('sandbox',document.querySelectorAll('.nav-btn')[2])">⚙ Scenario Sandbox</button>
+      <button class="btn btn-outline" style="color:#fff;border-color:rgba(255,255,255,.4)" onclick="showPage('crisis',document.querySelectorAll('.nav-btn')[5])">⚡ Crisis Mode</button>
+    </div>
+    <div class="hero-stats">
+      <div><div class="hero-stat-value">₹48.2L Cr</div><div class="hero-stat-label">Total Budget 2024-25</div></div>
+      <div><div class="hero-stat-value">28</div><div class="hero-stat-label">States Mapped</div></div>
+      <div><div class="hero-stat-value">742</div><div class="hero-stat-label">Districts Analyzed</div></div>
+      <div><div class="hero-stat-value">91.4%</div><div class="hero-stat-label">AI Model Accuracy</div></div>
+      <div><div class="hero-stat-value">287</div><div class="hero-stat-label">Active Schemes</div></div>
+    </div>
+  </div>
+
+  <!-- National Growth Clock -->
+  <div class="card" style="margin-bottom:24px">
+    <div class="card-title">National Growth Clock — Real-Time Economic Pulse</div>
+    <div class="growth-clock">
+      <div class="clock-item"><div class="clock-val" id="gdp-clock">₹295.8 Tn</div><div class="clock-label">GDP (Nominal)</div></div>
+      <div class="clock-item"><div class="clock-val" id="tax-clock">₹26.1L Cr</div><div class="clock-label">Tax Collections FY25</div></div>
+      <div class="clock-item"><div class="clock-val" id="deficit-clock">5.1%</div><div class="clock-label">Fiscal Deficit / GDP</div></div>
+      <div class="clock-item"><div class="clock-val" id="capex-clock">₹11.1L Cr</div><div class="clock-label">Capital Expenditure</div></div>
+      <div class="clock-item"><div class="clock-val" id="growth-clock2">8.2%</div><div class="clock-label">GDP Growth Rate</div></div>
+      <div class="clock-item"><div class="clock-val" id="dbt-clock">₹6.8L Cr</div><div class="clock-label">DBT Transferred</div></div>
+    </div>
+  </div>
+
+  <!-- 3D Map Entry + Overview -->
+  <div class="grid2" style="margin-bottom:24px">
+    <div class="card">
+      <div class="card-title">Three-Tier GIS Map — Central → State → District <span class="badge">Interactive</span></div>
+      <div class="map-viz" style="height:320px;" id="gis-map">
+        <div class="map-overlay"></div>
+        <canvas id="gisCanvas" style="position:absolute;inset:0;width:100%;height:100%;"></canvas>
+        <div id="map-tooltip" class="map-tooltip"></div>
+        <div style="position:absolute;bottom:12px;left:12px;display:flex;flex-direction:column;gap:6px;z-index:5;">
+          <div class="map-legend-item"><div class="map-legend-dot" style="background:#27ae60"></div> High Allocation</div>
+          <div class="map-legend-item"><div class="map-legend-dot" style="background:#ff8c00"></div> Moderate Allocation</div>
+          <div class="map-legend-item"><div class="map-legend-dot" style="background:#e53e3e"></div> Under-funded</div>
+          <div class="map-legend-item"><div class="map-legend-dot" style="background:#9b59b6"></div> Resource-Rich</div>
+        </div>
+        <div style="position:absolute;top:12px;right:12px;display:flex;gap:6px;z-index:5;">
+          <button class="btn btn-sm" style="background:rgba(255,255,255,.1);color:#fff;border:1px solid rgba(255,255,255,.2);font-size:11px;" onclick="setMapLayer('allocation')">Allocation</button>
+          <button class="btn btn-sm" style="background:rgba(255,255,255,.1);color:#fff;border:1px solid rgba(255,255,255,.2);font-size:11px;" onclick="setMapLayer('hdi')">HDI</button>
+          <button class="btn btn-sm" style="background:rgba(255,255,255,.1);color:#fff;border:1px solid rgba(255,255,255,.2);font-size:11px;" onclick="setMapLayer('density')">Density</button>
+        </div>
+        <div style="position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);text-align:center;z-index:3;pointer-events:none;">
+          <div style="font-size:13px;color:rgba(255,255,255,.5);letter-spacing:1px;">INDIA</div>
+        </div>
+      </div>
+      <div style="font-size:12px;color:var(--text-light);margin-top:8px;">Click any node to drill down. Hover for state details. Toggle layers above.</div>
+    </div>
+
+    <div>
+      <div class="card" style="margin-bottom:16px">
+        <div class="card-title">Platform Capabilities — 7 Modules</div>
+        <div style="display:flex;flex-direction:column;gap:0">
+          <div class="info-row"><div class="info-dot" style="background:#FF8C00"></div><div><div style="font-size:13px;font-weight:600;color:var(--navy)">Three-Tier GIS Interface</div><div style="font-size:12px;color:var(--text-light)">Central → State → District budget drill-down</div></div></div>
+          <div class="info-row"><div class="info-dot" style="background:#138808"></div><div><div style="font-size:13px;font-weight:600;color:var(--navy)">Resource-Wealth Paradox Module</div><div style="font-size:12px;color:var(--text-light)">High resources, low GDP analysis & reinvestment</div></div></div>
+          <div class="info-row"><div class="info-dot" style="background:#1A56DB"></div><div><div style="font-size:13px;font-weight:600;color:var(--navy)">Scenario Sandbox & XAI Engine</div><div style="font-size:12px;color:var(--text-light)">What-if sliders with explainable AI rationalization</div></div></div>
+          <div class="info-row"><div class="info-dot" style="background:#6A1B9A"></div><div><div style="font-size:13px;font-weight:600;color:var(--navy)">Ethno-Geographic Protection Layer</div><div style="font-size:12px;color:var(--text-light)">Tribal lands, forests, Gondia Protocol</div></div></div>
+          <div class="info-row"><div class="info-dot" style="background:#C62828"></div><div><div style="font-size:13px;font-weight:600;color:var(--navy)">Capital Markets Intelligence</div><div style="font-size:12px;color:var(--text-light)">Nifty/Sensex, PSU tracking, FII/DII flows</div></div></div>
+          <div class="info-row"><div class="info-dot" style="background:#E53E3E"></div><div><div style="font-size:13px;font-weight:600;color:var(--navy)">Real-Time Crisis Control Center</div><div style="font-size:12px;color:var(--text-light)">Emergency fund re-routing, predictive relief</div></div></div>
+          <div class="info-row"><div class="info-dot" style="background:#C9931A"></div><div><div style="font-size:13px;font-weight:600;color:var(--navy)">Gazette Bureau & AI Policy Advisor</div><div style="font-size:12px;color:var(--text-light)">Dignitary-grade PDF reports, LLM advisor</div></div></div>
+        </div>
+      </div>
+
+      <div class="grid2">
+        <div class="kpi"><div class="kpi-accent"></div><div class="kpi-label">AI Efficiency Score</div><div class="kpi-value green">82/100</div><div class="kpi-sub"><span class="up">▲ 6 pts</span> from FY24</div></div>
+        <div class="kpi"><div class="kpi-accent" style="background:#138808"></div><div class="kpi-label">Crisis Readiness</div><div class="kpi-value">HIGH</div><div class="kpi-sub">All protocols active</div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Socio-Economic Heatmaps -->
+  <div class="card" style="margin-bottom:24px">
+    <div class="card-title">Socio-Economic Heatmap — State-Level Overlay <span class="badge">Funding vs Need</span></div>
+    <div style="display:grid;grid-template-columns:1fr auto;gap:20px;align-items:start">
+      <div>
+        <div style="display:flex;gap:8px;margin-bottom:14px">
+          <button class="subtab active" onclick="switchHeatmap('funding',this)" style="font-size:12px;padding:6px 12px;">Funding Level</button>
+          <button class="subtab" onclick="switchHeatmap('literacy',this)" style="font-size:12px;padding:6px 12px;">Literacy Rate</button>
+          <button class="subtab" onclick="switchHeatmap('infra',this)" style="font-size:12px;padding:6px 12px;">Infra Gap</button>
+          <button class="subtab" onclick="switchHeatmap('density',this)" style="font-size:12px;padding:6px 12px;">Pop Density</button>
+        </div>
+        <div class="heatmap-grid" id="heatmap-grid"></div>
+      </div>
+      <div style="min-width:180px">
+        <div style="font-size:12px;font-weight:600;color:var(--text-mid);text-transform:uppercase;letter-spacing:.6px;margin-bottom:10px;">Legend</div>
+        <div style="display:flex;flex-direction:column;gap:6px;">
+          <div style="display:flex;align-items:center;gap:8px"><div style="width:16px;height:16px;border-radius:3px;background:#1a237e"></div><span style="font-size:12px;color:var(--text-mid)">Very High</span></div>
+          <div style="display:flex;align-items:center;gap:8px"><div style="width:16px;height:16px;border-radius:3px;background:#283593"></div><span style="font-size:12px;color:var(--text-mid)">High</span></div>
+          <div style="display:flex;align-items:center;gap:8px"><div style="width:16px;height:16px;border-radius:3px;background:#1565C0"></div><span style="font-size:12px;color:var(--text-mid)">Moderate</span></div>
+          <div style="display:flex;align-items:center;gap:8px"><div style="width:16px;height:16px;border-radius:3px;background:#FF8C00"></div><span style="font-size:12px;color:var(--text-mid)">Low</span></div>
+          <div style="display:flex;align-items:center;gap:8px"><div style="width:16px;height:16px;border-radius:3px;background:#E53E3E"></div><span style="font-size:12px;color:var(--text-mid)">Critical</span></div>
+        </div>
+        <div style="margin-top:16px;font-size:12px;color:var(--text-light);line-height:1.6">Darker cells indicate higher values. Red zones require immediate intervention.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="alert alert-info">
+    <span style="font-size:16px">ℹ</span>
+    <div><strong>Data Source:</strong> OpenBudgetsIndia, Planning Commission, NITI Aayog SDG Dashboard, RBI Macroeconomic Indicators, CAG Audit Reports, NSO Census Projections. Last sync: April 15, 2025 — 08:30 IST.</div>
+  </div>
+</div>
+
+<!-- ══════════════ PAGE 2: COMMAND DASHBOARD ══════════════ -->
+<div id="page-command" class="page">
+  <div class="section-header">
+    <div class="breadcrumb">Sovereign Gateway › Command Dashboard</div>
+    <h2>Command Dashboard — Resource Analytics</h2>
+    <p>Resource-Wealth Paradox analysis, DVI Matrix, sector performance, and comprehensive fiscal analytics.</p>
+  </div>
+
+  <div class="grid5" style="margin-bottom:24px">
+    <div class="kpi"><div class="kpi-accent"></div><div class="kpi-label">Total Budget</div><div class="kpi-value" style="font-size:22px">₹48.2L Cr</div><div class="kpi-sub"><span class="up">▲ 6.1%</span> YoY</div></div>
+    <div class="kpi"><div class="kpi-accent" style="background:#138808"></div><div class="kpi-label">Capital Outlay</div><div class="kpi-value" style="font-size:22px">₹11.1L Cr</div><div class="kpi-sub"><span class="up">▲ 16.9%</span> YoY</div></div>
+    <div class="kpi"><div class="kpi-accent" style="background:#1A56DB"></div><div class="kpi-label">Social Sector</div><div class="kpi-value" style="font-size:22px">₹8.8L Cr</div><div class="kpi-sub"><span class="up">▲ 9.2%</span> YoY</div></div>
+    <div class="kpi"><div class="kpi-accent" style="background:#E53E3E"></div><div class="kpi-label">Fiscal Deficit</div><div class="kpi-value orange" style="font-size:22px">5.1%</div><div class="kpi-sub"><span class="down">Target: 4.5%</span></div></div>
+    <div class="kpi"><div class="kpi-accent" style="background:#6A1B9A"></div><div class="kpi-label">State Transfers</div><div class="kpi-value" style="font-size:22px">₹18.2L Cr</div><div class="kpi-sub"><span class="up">▲ 8.4%</span> YoY</div></div>
+  </div>
+
+  <!-- Resource-Wealth Paradox Module -->
+  <div class="card" style="margin-bottom:24px;border-left:4px solid var(--saffron)">
+    <div class="card-title">Resource-Wealth Paradox Module — High Resources, Low GDP States <span class="badge">AI Analyzed</span></div>
+    <div class="alert alert-warn" style="margin-bottom:16px">
+      <span>⚠</span>
+      <div><strong>Paradox Detected:</strong> 6 states with above-average natural resource endowments (minerals, forests, water) rank in the bottom quartile of GDP per capita. AI model suggests structural reinvestment gaps.</div>
+    </div>
+    <div class="grid3" style="margin-bottom:16px">
+      <div style="background:#FFF8F0;border:1px solid #FFD090;border-radius:8px;padding:14px">
+        <div style="font-size:12px;font-weight:600;color:#B45309;text-transform:uppercase;letter-spacing:.6px;margin-bottom:8px">🪨 Chhattisgarh</div>
+        <div style="font-size:13px;color:var(--text-dark);margin-bottom:6px">Iron ore: 28% of India's reserves | Coal: 16% share</div>
+        <div style="display:flex;justify-content:space-between;margin-bottom:4px"><span style="font-size:12px;color:var(--text-light)">GDP per capita</span><span style="font-size:12px;font-weight:600;color:#E53E3E">₹1.12L</span></div>
+        <div style="display:flex;justify-content:space-between;margin-bottom:4px"><span style="font-size:12px;color:var(--text-light)">Resource Revenue Reinvested</span><span style="font-size:12px;font-weight:600;color:#E65100">14%</span></div>
+        <div style="display:flex;justify-content:space-between"><span style="font-size:12px;color:var(--text-light)">AI Recommended Reinvest</span><span style="font-size:12px;font-weight:600;color:#27AE60">35%</span></div>
+      </div>
+      <div style="background:#FFF8F0;border:1px solid #FFD090;border-radius:8px;padding:14px">
+        <div style="font-size:12px;font-weight:600;color:#B45309;text-transform:uppercase;letter-spacing:.6px;margin-bottom:8px">⛏ Jharkhand</div>
+        <div style="font-size:13px;color:var(--text-dark);margin-bottom:6px">Coal: 32% | Mica: 60% | Copper: 25%</div>
+        <div style="display:flex;justify-content:space-between;margin-bottom:4px"><span style="font-size:12px;color:var(--text-light)">GDP per capita</span><span style="font-size:12px;font-weight:600;color:#E53E3E">₹1.08L</span></div>
+        <div style="display:flex;justify-content:space-between;margin-bottom:4px"><span style="font-size:12px;color:var(--text-light)">Resource Revenue Reinvested</span><span style="font-size:12px;font-weight:600;color:#E65100">11%</span></div>
+        <div style="display:flex;justify-content:space-between"><span style="font-size:12px;color:var(--text-light)">AI Recommended Reinvest</span><span style="font-size:12px;font-weight:600;color:#27AE60">40%</span></div>
+      </div>
+      <div style="background:#FFF8F0;border:1px solid #FFD090;border-radius:8px;padding:14px">
+        <div style="font-size:12px;font-weight:600;color:#B45309;text-transform:uppercase;letter-spacing:.6px;margin-bottom:8px">🌿 Odisha</div>
+        <div style="font-size:13px;color:var(--text-dark);margin-bottom:6px">Bauxite: 55% | Chromite: 98% | Iron: 22%</div>
+        <div style="display:flex;justify-content:space-between;margin-bottom:4px"><span style="font-size:12px;color:var(--text-light)">GDP per capita</span><span style="font-size:12px;font-weight:600;color:#E65100">₹1.34L</span></div>
+        <div style="display:flex;justify-content:space-between;margin-bottom:4px"><span style="font-size:12px;color:var(--text-light)">Resource Revenue Reinvested</span><span style="font-size:12px;font-weight:600;color:#E65100">18%</span></div>
+        <div style="display:flex;justify-content:space-between"><span style="font-size:12px;color:var(--text-light)">AI Recommended Reinvest</span><span style="font-size:12px;font-weight:600;color:#27AE60">32%</span></div>
+      </div>
+    </div>
+    <div class="chart-wrap" style="height:200px">
+      <canvas id="paradoxChart" role="img" aria-label="Resource vs GDP paradox chart"></canvas>
+    </div>
+  </div>
+
+  <!-- DVI Matrix -->
+  <div class="grid2" style="margin-bottom:24px">
+    <div class="card">
+      <div class="card-title">Development vs Investment (DVI) Matrix <span class="badge">Inefficiency Clusters</span></div>
+      <div style="margin-bottom:12px;font-size:12px;color:var(--text-light)">Quadrant analysis: spending efficiency vs outcome delivery across sectors and regions.</div>
+      <div class="dvi-grid">
+        <div class="dvi-cell" style="background:#E8F5E9">
+          <div class="dvi-quadrant-label" style="color:#2E7D32">High Spend · High Outcome ✓</div>
+          <div class="dvi-cell-items">
+            <div class="dvi-item" style="background:rgba(46,125,50,.2);color:#1B5E20">Rural Roads (PMGSY)</div>
+            <div class="dvi-item" style="background:rgba(46,125,50,.2);color:#1B5E20">Digital India</div>
+            <div class="dvi-item" style="background:rgba(46,125,50,.2);color:#1B5E20">LPG (Ujjwala)</div>
+          </div>
+        </div>
+        <div class="dvi-cell" style="background:#FFF3E0">
+          <div class="dvi-quadrant-label" style="color:#E65100">Low Spend · High Outcome ↑</div>
+          <div class="dvi-cell-items">
+            <div class="dvi-item" style="background:rgba(230,81,0,.15);color:#BF360C">Immunisation</div>
+            <div class="dvi-item" style="background:rgba(230,81,0,.15);color:#BF360C">DBT Transfers</div>
+            <div class="dvi-item" style="background:rgba(230,81,0,.15);color:#BF360C">Mid-Day Meals</div>
+          </div>
+        </div>
+        <div class="dvi-cell" style="background:#EBF5FF">
+          <div class="dvi-quadrant-label" style="color:#1A56DB">High Spend · Low Outcome ⚠</div>
+          <div class="dvi-cell-items">
+            <div class="dvi-item" style="background:rgba(26,90,219,.15);color:#1565C0">Urban Slum Dev</div>
+            <div class="dvi-item" style="background:rgba(26,90,219,.15);color:#1565C0">Fertiliser Subsidy</div>
+            <div class="dvi-item" style="background:rgba(26,90,219,.15);color:#1565C0">MNREGA (some states)</div>
+          </div>
+        </div>
+        <div class="dvi-cell" style="background:#FFEBEE">
+          <div class="dvi-quadrant-label" style="color:#C62828">Low Spend · Low Outcome ✗</div>
+          <div class="dvi-cell-items">
+            <div class="dvi-item" style="background:rgba(198,40,40,.15);color:#B71C1C">Mental Health</div>
+            <div class="dvi-item" style="background:rgba(198,40,40,.15);color:#B71C1C">Tribal Welfare</div>
+            <div class="dvi-item" style="background:rgba(198,40,40,.15);color:#B71C1C">Coastal Dev</div>
+          </div>
+        </div>
+      </div>
+      <div style="margin-top:10px;font-size:11px;color:var(--text-light)">X-axis: Investment level | Y-axis: Outcome delivery score | Inefficiency Clusters highlighted in orange/red.</div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">Sector Performance Radar</div>
+      <div class="chart-wrap" style="height:280px">
+        <canvas id="cmdRadar" role="img" aria-label="Radar chart of sector performance"></canvas>
+      </div>
+    </div>
+  </div>
+
+  <div class="grid2" style="margin-bottom:24px">
+    <div class="card">
+      <div class="card-title">Budget Trend 2020–2025 (₹ Lakh Crore)</div>
+      <div class="chart-wrap" style="height:240px">
+        <canvas id="cmdTrend" role="img" aria-label="Budget trend line chart"></canvas>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-title">Sector Allocation vs Utilization</div>
+      <div class="chart-wrap" style="height:240px">
+        <canvas id="cmdAllocUtil" role="img" aria-label="Allocation vs utilization bar chart"></canvas>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">Top Ministerial Allocations 2024-25</div>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>#</th><th>Ministry</th><th>Allocation (₹ Cr)</th><th>% Change</th><th>Utilisation</th><th>DVI Quadrant</th></tr></thead>
+        <tbody>
+          <tr><td>1</td><td>Defence</td><td>6,21,940</td><td><span class="tag tag-green">+4.7%</span></td><td><div class="progress-bar"><div class="progress-fill" style="width:96%;background:#138808"></div></div></td><td><span class="tag tag-green">High/High</span></td></tr>
+          <tr><td>2</td><td>Road Transport</td><td>2,78,000</td><td><span class="tag tag-green">+2.8%</span></td><td><div class="progress-bar"><div class="progress-fill" style="width:89%;background:#138808"></div></div></td><td><span class="tag tag-green">High/High</span></td></tr>
+          <tr><td>3</td><td>Railways</td><td>2,55,393</td><td><span class="tag tag-green">+5.8%</span></td><td><div class="progress-bar"><div class="progress-fill" style="width:91%;background:#138808"></div></div></td><td><span class="tag tag-green">High/High</span></td></tr>
+          <tr><td>4</td><td>Rural Development</td><td>2,65,808</td><td><span class="tag tag-green">+3.6%</span></td><td><div class="progress-bar"><div class="progress-fill" style="width:82%;background:#FF8C00"></div></div></td><td><span class="tag tag-orange">High/Low</span></td></tr>
+          <tr><td>5</td><td>Agriculture</td><td>1,51,851</td><td><span class="tag tag-green">+6.3%</span></td><td><div class="progress-bar"><div class="progress-fill" style="width:78%;background:#FF8C00"></div></div></td><td><span class="tag tag-orange">High/Low</span></td></tr>
+          <tr><td>6</td><td>Education</td><td>1,25,638</td><td><span class="tag tag-green">+8.3%</span></td><td><div class="progress-bar"><div class="progress-fill" style="width:86%;background:#138808"></div></div></td><td><span class="tag tag-blue">Low/High</span></td></tr>
+          <tr><td>7</td><td>Health & FW</td><td>90,958</td><td><span class="tag tag-green">+12.9%</span></td><td><div class="progress-bar"><div class="progress-fill" style="width:87%;background:#138808"></div></div></td><td><span class="tag tag-blue">Low/High</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════ PAGE 3: SCENARIO SANDBOX ══════════════ -->
+<div id="page-sandbox" class="page">
+  <div class="section-header">
+    <div class="breadcrumb">Sovereign Gateway › Scenario Sandbox</div>
+    <h2>Scenario Sandbox — What-If Engine</h2>
+    <p>Dynamic budget reallocation simulator with Opportunity Cost Visualizer, Freebie Impact Analyzer, and XAI Rationalization.</p>
+  </div>
+
+  <div class="subtabs" id="sandbox-subtabs">
+    <button class="subtab active" onclick="switchSandboxTab('whatif',this)">What-If Engine</button>
+    <button class="subtab" onclick="switchSandboxTab('oppcost',this)">Opportunity Cost</button>
+    <button class="subtab" onclick="switchSandboxTab('freebie',this)">Freebie Analyzer</button>
+    <button class="subtab" onclick="switchSandboxTab('xai',this)">XAI Rationalization</button>
+  </div>
+
+  <!-- WHAT-IF ENGINE -->
+  <div id="sb-whatif">
+    <div class="alert alert-info" style="margin-bottom:20px">
+      <span>ℹ</span>
+      <div>Adjust sliders to simulate reallocation. System auto-calculates national fiscal impact using regression models and sector-specific multipliers (2010–2024 data).</div>
+    </div>
+    <div class="grid2">
+      <div>
+        <div class="card-sm" style="margin-bottom:16px;background:var(--saffron-pale);border-color:#FFD590">
+          <div style="display:flex;align-items:center;justify-content:space-between">
+            <div>
+              <div style="font-size:12px;color:var(--warning);font-weight:600;text-transform:uppercase;letter-spacing:.6px">Budget Remaining</div>
+              <div id="budgetRemaining" style="font-family:'Playfair Display',serif;font-size:28px;color:var(--navy);font-weight:700">₹48.2L Cr</div>
+            </div>
+            <div style="text-align:right">
+              <div style="font-size:12px;color:var(--text-light);margin-bottom:4px">Reallocation Delta</div>
+              <div id="reallDelta" style="font-family:'JetBrains Mono',monospace;font-size:16px;color:#2E7D32;font-weight:500">+₹0 Cr</div>
+            </div>
+          </div>
+        </div>
+        <div id="simulator-sectors"></div>
+        <div style="display:flex;gap:12px;margin-top:16px;flex-wrap:wrap">
+          <button class="btn btn-primary" onclick="runSimulation()">▶ Run Simulation</button>
+          <button class="btn btn-outline" onclick="resetSliders()">↺ Reset</button>
+          <button class="btn btn-outline" onclick="switchSandboxTab('xai',document.querySelectorAll('#sandbox-subtabs .subtab')[3])">✦ XAI Brief</button>
+        </div>
+      </div>
+      <div>
+        <div class="card" style="margin-bottom:16px">
+          <div class="card-title">Allocation Comparison — Base vs Simulated</div>
+          <div class="chart-wrap" style="height:260px">
+            <canvas id="simChart" role="img" aria-label="Base vs simulated allocation bar chart"></canvas>
+          </div>
+        </div>
+        <div class="sim-result" id="simResult" style="display:none">
+          <h3>📊 Projected Impact Analysis</h3>
+          <div class="sim-grid" id="simGrid"></div>
+          <div id="simExplain" style="margin-top:16px;font-size:13px;color:#94AABF;line-height:1.65;border-top:1px solid rgba(255,255,255,.1);padding-top:14px"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- OPPORTUNITY COST -->
+  <div id="sb-oppcost" style="display:none">
+    <div class="grid2">
+      <div class="card">
+        <div class="card-title">Opportunity Cost Visualizer — When Healthcare ↑ 15%</div>
+        <div class="alert alert-warn" style="margin-bottom:16px">
+          <span>⚠</span>
+          <div>Increasing Healthcare by ₹13,644 Cr requires reductions. The model auto-identifies least-impact sectors to reduce from.</div>
+        </div>
+        <div id="opp-cost-list"></div>
+        <div class="chart-wrap" style="height:220px;margin-top:16px">
+          <canvas id="oppCostChart" role="img" aria-label="Opportunity cost waterfall chart"></canvas>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-title">Net Societal Impact Score</div>
+        <div style="margin-bottom:16px;font-size:13px;color:var(--text-mid);line-height:1.6">Every reallocation creates trade-offs. The model weights each sector by its societal multiplier — the GDP + HDI impact per ₹1 spent.</div>
+        <div class="chart-wrap" style="height:260px">
+          <canvas id="socialMultiplierChart" role="img" aria-label="Societal multiplier chart by sector"></canvas>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- FREEBIE ANALYZER -->
+  <div id="sb-freebie" style="display:none">
+    <div class="card" style="margin-bottom:20px;border-left:4px solid var(--warning)">
+      <div class="card-title">Freebie & Welfare Impact Analyzer — Fiscal Health vs Short-Term Growth</div>
+      <div class="alert alert-warn" style="margin-bottom:16px">
+        <span>⚠</span>
+        <div><strong>Fiscal Risk Alert:</strong> Combined state-level freebies (power subsidies, loan waivers, free goods) estimated at ₹4.2L Cr annually. The model evaluates long-term vs short-term trade-offs below.</div>
+      </div>
+      <div class="grid3" style="margin-bottom:20px">
+        <div style="background:#FFEBEE;border-radius:8px;padding:16px;border:1px solid #FFCDD2">
+          <div style="font-size:12px;font-weight:600;color:#C62828;text-transform:uppercase;letter-spacing:.5px;margin-bottom:8px">Free Power Subsidies</div>
+          <div style="font-size:22px;font-family:'Playfair Display',serif;color:var(--navy);margin-bottom:6px">₹1.8L Cr</div>
+          <div style="font-size:12px;color:var(--text-mid);margin-bottom:8px">Annual state burden. 8 states fiscally stressed.</div>
+          <div style="display:flex;justify-content:space-between;font-size:12px"><span style="color:var(--text-light)">Short-term pop. gain</span><span style="color:#27AE60;font-weight:600">High</span></div>
+          <div style="display:flex;justify-content:space-between;font-size:12px"><span style="color:var(--text-light)">Long-term fiscal risk</span><span style="color:#E53E3E;font-weight:600">Critical</span></div>
+        </div>
+        <div style="background:#FFF3E0;border-radius:8px;padding:16px;border:1px solid #FFE0B2">
+          <div style="font-size:12px;font-weight:600;color:#E65100;text-transform:uppercase;letter-spacing:.5px;margin-bottom:8px">Crop Loan Waivers</div>
+          <div style="font-size:22px;font-family:'Playfair Display',serif;color:var(--navy);margin-bottom:6px">₹88,000 Cr</div>
+          <div style="font-size:12px;color:var(--text-mid);margin-bottom:8px">Cumulative waiver burden 2019-2024. 5 states.</div>
+          <div style="display:flex;justify-content:space-between;font-size:12px"><span style="color:var(--text-light)">Short-term pop. gain</span><span style="color:#27AE60;font-weight:600">Very High</span></div>
+          <div style="display:flex;justify-content:space-between;font-size:12px"><span style="color:var(--text-light)">Long-term fiscal risk</span><span style="color:#E65100;font-weight:600">High</span></div>
+        </div>
+        <div style="background:#E8F5E9;border-radius:8px;padding:16px;border:1px solid #A5D6A7">
+          <div style="font-size:12px;font-weight:600;color:#2E7D32;text-transform:uppercase;letter-spacing:.5px;margin-bottom:8px">PM-KISAN (Targeted DBT)</div>
+          <div style="font-size:22px;font-family:'Playfair Display',serif;color:var(--navy);margin-bottom:6px">₹20,000 Cr</div>
+          <div style="font-size:12px;color:var(--text-mid);margin-bottom:8px">Targeted, DBT-linked. High efficiency. Model: sustainable.</div>
+          <div style="display:flex;justify-content:space-between;font-size:12px"><span style="color:var(--text-light)">Short-term pop. gain</span><span style="color:#27AE60;font-weight:600">High</span></div>
+          <div style="display:flex;justify-content:space-between;font-size:12px"><span style="color:var(--text-light)">Long-term fiscal risk</span><span style="color:#27AE60;font-weight:600">Low</span></div>
+        </div>
+      </div>
+      <div class="chart-wrap" style="height:220px">
+        <canvas id="freebieChart" role="img" aria-label="Freebie fiscal health projection chart"></canvas>
+      </div>
+    </div>
+  </div>
+
+  <!-- XAI RATIONALIZATION -->
+  <div id="sb-xai" style="display:none">
+    <div class="alert alert-success" style="margin-bottom:20px">
+      <span>✓</span>
+      <div><strong>Explainable AI (XAI) Engine Active:</strong> Every automated recommendation includes a formal "Reasoning Brief" with factor weights, confidence intervals, and policy rationale — meeting cabinet-level transparency standards.</div>
+    </div>
+    <div id="xai-cards-container"></div>
+  </div>
+</div>
+
+<!-- ══════════════ PAGE 4: ETHNO-GEOGRAPHIC LAYER ══════════════ -->
+<div id="page-ethno" class="page">
+  <div class="section-header">
+    <div class="breadcrumb">Sovereign Gateway › Ethno-Geographic Layer</div>
+    <h2>Ethno-Geographic Protection Layer</h2>
+    <p>The Gondia Protocol — Tribal land protection, forest audits, and sustainable development alternatives for Schedule V & VI areas.</p>
+  </div>
+
+  <!-- Gondia Protocol Banner -->
+  <div class="tribal-zone" style="margin-bottom:24px">
+    <div style="display:flex;align-items:center;gap:16px;margin-bottom:16px">
+      <div style="font-size:36px">🌿</div>
+      <div>
+        <div style="font-size:11px;font-weight:700;color:#a5d6a7;text-transform:uppercase;letter-spacing:1px;margin-bottom:4px">Active Protocol</div>
+        <h3 style="font-size:20px;color:#fff;font-family:'Playfair Display',serif">The Gondia Protocol</h3>
+        <div style="font-size:13px;color:#a5d6a7;margin-top:4px">Ethno-geographic safeguard layer protecting tribal sovereignty, forest rights, and biodiversity corridors against extractive budget allocations.</div>
+      </div>
+    </div>
+    <div class="grid4">
+      <div style="background:rgba(255,255,255,.1);border-radius:8px;padding:14px;text-align:center"><div style="font-family:'Playfair Display',serif;font-size:22px;color:#a5d6a7">705</div><div style="font-size:11px;color:rgba(255,255,255,.6);text-transform:uppercase;letter-spacing:.6px;margin-top:4px">Scheduled Tribes</div></div>
+      <div style="background:rgba(255,255,255,.1);border-radius:8px;padding:14px;text-align:center"><div style="font-family:'Playfair Display',serif;font-size:22px;color:#a5d6a7">10.4 Cr</div><div style="font-size:11px;color:rgba(255,255,255,.6);text-transform:uppercase;letter-spacing:.6px;margin-top:4px">Tribal Population</div></div>
+      <div style="background:rgba(255,255,255,.1);border-radius:8px;padding:14px;text-align:center"><div style="font-family:'Playfair Display',serif;font-size:22px;color:#a5d6a7">7.13L km²</div><div style="font-size:11px;color:rgba(255,255,255,.6);text-transform:uppercase;letter-spacing:.6px;margin-top:4px">Forest Area Protected</div></div>
+      <div style="background:rgba(255,255,255,.1);border-radius:8px;padding:14px;text-align:center"><div style="font-family:'Playfair Display',serif;font-size:22px;color:#ffcc80">₹89,265 Cr</div><div style="font-size:11px;color:rgba(255,255,255,.6);text-transform:uppercase;letter-spacing:.6px;margin-top:4px">Tribal Sub-Plan Budget</div></div>
+    </div>
+  </div>
+
+  <div class="grid2" style="margin-bottom:24px">
+    <div class="card">
+      <div class="card-title">Schedule V Areas — Budget vs Protection Index</div>
+      <div class="chart-wrap" style="height:280px">
+        <canvas id="tribalChart" role="img" aria-label="Tribal area budget vs protection chart"></canvas>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-title">Forest Audit Dashboard — Encroachment & Diversion Alerts</div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>State</th><th>Forest Area (km²)</th><th>Diversion Risk</th><th>Protocol Status</th></tr></thead>
+          <tbody>
+            <tr><td>Chhattisgarh</td><td>55,611</td><td><div class="progress-bar"><div class="progress-fill" style="width:72%;background:#FF8C00"></div></div></td><td><span class="tag tag-orange">Monitoring</span></td></tr>
+            <tr><td>Jharkhand</td><td>23,478</td><td><div class="progress-bar"><div class="progress-fill" style="width:81%;background:#E53E3E"></div></div></td><td><span class="tag tag-red">Alert Active</span></td></tr>
+            <tr><td>Odisha</td><td>58,136</td><td><div class="progress-bar"><div class="progress-fill" style="width:55%;background:#FF8C00"></div></div></td><td><span class="tag tag-orange">Monitoring</span></td></tr>
+            <tr><td>Madhya Pradesh</td><td>77,414</td><td><div class="progress-bar"><div class="progress-fill" style="width:38%;background:#138808"></div></div></td><td><span class="tag tag-green">Protected</span></td></tr>
+            <tr><td>Maharashtra</td><td>50,628</td><td><div class="progress-bar"><div class="progress-fill" style="width:44%;background:#138808"></div></div></td><td><span class="tag tag-green">Protected</span></td></tr>
+            <tr><td>Assam</td><td>27,472</td><td><div class="progress-bar"><div class="progress-fill" style="width:63%;background:#FF8C00"></div></div></td><td><span class="tag tag-orange">Monitoring</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="alert alert-warn" style="margin-top:14px;margin-bottom:0">
+        <span>⚠</span>
+        <div><strong>Jharkhand Alert:</strong> Mining corridor expansion proposal crosses 3 protected tribal corridors. Gondia Protocol flagged for cabinet review. Alternative corridor route identified — saves ₹2,400 Cr and 840 km² forest.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Sustainable Development Alternatives -->
+  <div class="card" style="margin-bottom:24px">
+    <div class="card-title">AI-Generated Sustainable Development Alternatives for Tribal Regions</div>
+    <div class="grid3">
+      <div class="tribal-item" style="background:#fff;border:1px solid var(--border);border-radius:8px;padding:16px">
+        <div style="font-size:13px;font-weight:600;color:var(--navy);margin-bottom:6px">🌾 Van Dhan Vikas Kendras</div>
+        <div style="font-size:12px;color:var(--text-mid);margin-bottom:8px;line-height:1.6">Scale TRIFED's forest produce clusters — converts ₹1 tribal produce to ₹4.2 value-added output. Currently covers only 38% of eligible villages.</div>
+        <div style="display:flex;justify-content:space-between;font-size:12px"><span class="tag tag-green">+₹4,200 Cr recommended</span><span style="color:#27AE60;font-weight:600">ROI: 320%</span></div>
+      </div>
+      <div class="tribal-item" style="background:#fff;border:1px solid var(--border);border-radius:8px;padding:16px">
+        <div style="font-size:13px;font-weight:600;color:var(--navy);margin-bottom:6px">⚡ Micro-hydro + Solar Microgrids</div>
+        <div style="font-size:12px;color:var(--text-mid);margin-bottom:8px;line-height:1.6">3,800 tribal habitations lack grid power. AI model: distributed microgrids more cost-effective than grid extension by 60% and preserve forest cover.</div>
+        <div style="display:flex;justify-content:space-between;font-size:12px"><span class="tag tag-blue">+₹6,800 Cr recommended</span><span style="color:#1A56DB;font-weight:600">Coverage: 92%</span></div>
+      </div>
+      <div class="tribal-item" style="background:#fff;border:1px solid var(--border);border-radius:8px;padding:16px">
+        <div style="font-size:13px;font-weight:600;color:var(--navy);margin-bottom:6px">🏥 Mobile Health Units + Telemedicine</div>
+        <div style="font-size:12px;color:var(--text-mid);margin-bottom:8px;line-height:1.6">74% tribal blocks lack a CHC within 10 km. AI-routed mobile health units + PM-eSanjeevani can serve 2.8 Cr tribal citizens at ₹340/person/year.</div>
+        <div style="display:flex;justify-content:space-between;font-size:12px"><span class="tag tag-orange">+₹2,200 Cr recommended</span><span style="color:#E65100;font-weight:600">Impact: High</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">Tribal Budget Allocation Trend vs Population Share</div>
+    <div class="chart-wrap" style="height:220px">
+      <canvas id="tribalTrendChart" role="img" aria-label="Tribal budget trend chart"></canvas>
+    </div>
+    <div class="alert alert-info" style="margin-top:16px;margin-bottom:0">
+      <span>ℹ</span>
+      <div><strong>PESA Compliance:</strong> Panchayat Extension to Scheduled Areas (PESA) mandates gram sabha consent for resource extraction. AI monitors 12,000+ PESA villages for budget allocations that may require consultation.</div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════ PAGE 5: CAPITAL MARKETS WING ══════════════ -->
+<div id="page-markets" class="page">
+  <div class="section-header">
+    <div class="breadcrumb">Sovereign Gateway › Capital Markets Wing</div>
+    <h2>Capital Markets Intelligence Wing</h2>
+    <p>Market Sentiment Pulse, Sovereign Wealth Monitor, PSU health tracking, and FII/DII sentiment analysis.</p>
+  </div>
+
+  <!-- Live Ticker -->
+  <div class="ticker-wrap" style="margin-bottom:24px">
+    <div class="ticker-label">📈 Market Pulse — Sectoral Indices (Live Feed Simulation)</div>
+    <div class="ticker-track" id="ticker-track"></div>
+  </div>
+
+  <div class="grid5" style="margin-bottom:24px">
+    <div class="kpi"><div class="kpi-accent"></div><div class="kpi-label">Nifty 50</div><div class="kpi-value green" style="font-size:22px">24,831</div><div class="kpi-sub"><span class="up">▲ 0.84%</span> today</div></div>
+    <div class="kpi"><div class="kpi-accent" style="background:#FF8C00"></div><div class="kpi-label">Sensex</div><div class="kpi-value green" style="font-size:22px">81,463</div><div class="kpi-sub"><span class="up">▲ 0.79%</span> today</div></div>
+    <div class="kpi"><div class="kpi-accent" style="background:#138808"></div><div class="kpi-label">FII Net Flow</div><div class="kpi-value green" style="font-size:22px">+₹4,820 Cr</div><div class="kpi-sub">This month</div></div>
+    <div class="kpi"><div class="kpi-accent" style="background:#1A56DB"></div><div class="kpi-label">DII Net Flow</div><div class="kpi-value" style="font-size:22px">+₹8,340 Cr</div><div class="kpi-sub">This month</div></div>
+    <div class="kpi"><div class="kpi-accent" style="background:#6A1B9A"></div><div class="kpi-label">PSU Market Cap</div><div class="kpi-value" style="font-size:22px">₹62.4L Cr</div><div class="kpi-sub"><span class="up">▲ 12.3%</span> YTD</div></div>
+  </div>
+
+  <div class="grid2" style="margin-bottom:24px">
+    <div class="card">
+      <div class="card-title">Market Sentiment Pulse — Sectoral Indices vs Budget Allocation <span class="badge">Real-time</span></div>
+      <div class="chart-wrap" style="height:260px">
+        <canvas id="marketSentiment" role="img" aria-label="Sectoral market sentiment chart"></canvas>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-title">FII/DII Sentiment Heatmap — Fiscal Deficit Sensitivity</div>
+      <div style="margin-bottom:10px;font-size:12px;color:var(--text-mid)">Predicted investment flow changes based on simulated fiscal deficit scenarios (4.0% to 5.5% of GDP).</div>
+      <div class="chart-wrap" style="height:220px">
+        <canvas id="fiiDiiChart" role="img" aria-label="FII DII sentiment chart"></canvas>
+      </div>
+    </div>
+  </div>
+
+  <!-- PSU Sovereign Wealth Monitor -->
+  <div class="card" style="margin-bottom:24px">
+    <div class="card-title">Sovereign Wealth Monitor — PSU Valuation Tracker <span class="badge">28 PSUs</span></div>
+    <div class="grid4" style="margin-bottom:16px">
+      <div style="background:#E8F5E9;border-radius:8px;padding:14px;text-align:center;border:1px solid #A5D6A7"><div style="font-size:11px;color:#2E7D32;font-weight:600;text-transform:uppercase;letter-spacing:.5px">Navratna PSUs</div><div style="font-family:'Playfair Display',serif;font-size:24px;color:var(--navy);margin:4px 0">14</div><div style="font-size:12px;color:#388E3C">₹38.2L Cr mkt cap</div></div>
+      <div style="background:#EBF5FF;border-radius:8px;padding:14px;text-align:center;border:1px solid #BFDBFE"><div style="font-size:11px;color:#1A56DB;font-weight:600;text-transform:uppercase;letter-spacing:.5px">Miniratna PSUs</div><div style="font-family:'Playfair Display',serif;font-size:24px;color:var(--navy);margin:4px 0">67</div><div style="font-size:12px;color:#3B82F6">₹18.6L Cr mkt cap</div></div>
+      <div style="background:#F3E5F5;border-radius:8px;padding:14px;text-align:center;border:1px solid #E1BEE7"><div style="font-size:11px;color:#6A1B9A;font-weight:600;text-transform:uppercase;letter-spacing:.5px">Dividend Yield</div><div style="font-family:'Playfair Display',serif;font-size:24px;color:var(--navy);margin:4px 0">4.2%</div><div style="font-size:12px;color:#7B1FA2">Avg PSU dividend</div></div>
+      <div style="background:#FFF3E0;border-radius:8px;padding:14px;text-align:center;border:1px solid #FFE0B2"><div style="font-size:11px;color:#E65100;font-weight:600;text-transform:uppercase;letter-spacing:.5px">Divestment Target</div><div style="font-family:'Playfair Display',serif;font-size:24px;color:var(--navy);margin:4px 0">₹50,000 Cr</div><div style="font-size:12px;color:#EF6C00">FY25 target</div></div>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:10px">
+      <div class="psu-card"><div><div class="psu-name">Oil & Natural Gas Corp (ONGC)</div><div class="psu-sector">Energy · Navratna</div></div><div style="text-align:center"><div class="psu-val" style="color:var(--navy)">₹2,84,619 Cr</div><div style="font-size:11px;color:var(--text-light)">Market Cap</div></div><div><span class="psu-change up">▲ 4.2%</span></div><div><span class="tag tag-green">Overweight</span></div></div>
+      <div class="psu-card"><div><div class="psu-name">Coal India Ltd (CIL)</div><div class="psu-sector">Mining · Navratna</div></div><div style="text-align:center"><div class="psu-val" style="color:var(--navy)">₹2,41,808 Cr</div><div style="font-size:11px;color:var(--text-light)">Market Cap</div></div><div><span class="psu-change up">▲ 2.8%</span></div><div><span class="tag tag-green">Overweight</span></div></div>
+      <div class="psu-card"><div><div class="psu-name">Bharat Electronics (BEL)</div><div class="psu-sector">Defence · Navratna</div></div><div style="text-align:center"><div class="psu-val" style="color:var(--navy)">₹1,92,400 Cr</div><div style="font-size:11px;color:var(--text-light)">Market Cap</div></div><div><span class="psu-change up">▲ 18.4%</span></div><div><span class="tag tag-green">Strong Buy</span></div></div>
+      <div class="psu-card"><div><div class="psu-name">NTPC Limited</div><div class="psu-sector">Power · Navratna</div></div><div style="text-align:center"><div class="psu-val" style="color:var(--navy)">₹3,12,000 Cr</div><div style="font-size:11px;color:var(--text-light)">Market Cap</div></div><div><span class="psu-change down">▼ 1.2%</span></div><div><span class="tag tag-orange">Hold</span></div></div>
+      <div class="psu-card"><div><div class="psu-name">Indian Railway Catering (IRCTC)</div><div class="psu-sector">Transport · Miniratna</div></div><div style="text-align:center"><div class="psu-val" style="color:var(--navy)">₹86,400 Cr</div><div style="font-size:11px;color:var(--text-light)">Market Cap</div></div><div><span class="psu-change up">▲ 6.9%</span></div><div><span class="tag tag-green">Buy</span></div></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">Budget Policy → Market Reaction Correlation (5-Year Analysis)</div>
+    <div class="chart-wrap" style="height:240px">
+      <canvas id="policyMarketChart" role="img" aria-label="Policy vs market correlation chart"></canvas>
+    </div>
+    <div class="alert alert-info" style="margin-top:16px;margin-bottom:0">
+      <span>ℹ</span>
+      <div><strong>AI Insight:</strong> Capital expenditure announcements correlate with +2.1% Nifty Infrastructure index movement (r=0.78, p&lt;0.01). Healthcare spending hikes correlate with +1.4% pharma index movement (r=0.71).</div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════ PAGE 6: CRISIS CONTROL CENTER ══════════════ -->
+<div id="page-crisis" class="page">
+  <div class="section-header">
+    <div class="breadcrumb">Sovereign Gateway › Crisis Control Center</div>
+    <h2>Real-Time Crisis Control Center</h2>
+    <p>Emergency fund re-prioritization, predictive disaster relief allocation, and one-click protocol activation.</p>
+  </div>
+
+  <!-- Crisis Active Banner -->
+  <div class="crisis-banner" style="margin-bottom:24px">
+    <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:16px">
+      <div>
+        <div class="crisis-active-badge">⚡ CRISIS MODE AVAILABLE</div>
+        <h2 class="crisis-title">Emergency Budget Re-Prioritization Engine</h2>
+        <div style="font-size:14px;color:rgba(255,255,255,.75);max-width:600px">One-click activation reallocates contingency reserves and identifies least-critical budget lines for temporary redirection within constitutional bounds.</div>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:10px">
+        <button class="btn" style="background:#ef5350;color:#fff;font-size:13px" onclick="activateCrisisMode('flood')">🌊 Activate: Flood Emergency</button>
+        <button class="btn" style="background:#7B1FA2;color:#fff;font-size:13px" onclick="activateCrisisMode('pandemic')">🦠 Activate: Pandemic Protocol</button>
+        <button class="btn" style="background:#E65100;color:#fff;font-size:13px" onclick="activateCrisisMode('drought')">☀ Activate: Drought Response</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="crisis-mode-result" style="display:none;margin-bottom:24px"></div>
+
+  <!-- Predictive Forecasting -->
+  <div class="grid2" style="margin-bottom:24px">
+    <div class="card" style="border-left:4px solid #1A56DB">
+      <div class="card-title">Predictive Relief Allocation — AI Seasonal Forecast <span class="badge">Monsoon 2025</span></div>
+      <div class="alert alert-warn" style="margin-bottom:16px">
+        <span>⚠</span>
+        <div><strong>Pre-emptive Alert:</strong> IMD forecast + historical flood data indicates 73% probability of severe flooding in Northeast + Coastal Odisha between June–August 2025. AI recommends pre-positioning ₹8,400 Cr.</div>
+      </div>
+      <div class="chart-wrap" style="height:220px">
+        <canvas id="predictiveReliefChart" role="img" aria-label="Predictive relief allocation chart"></canvas>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">National Disaster Reserve Status</div>
+      <div style="display:flex;flex-direction:column;gap:12px;margin-top:8px">
+        <div>
+          <div style="display:flex;justify-content:space-between;margin-bottom:6px"><span style="font-size:13px;font-weight:600;color:var(--navy)">NDRF (National Disaster Response Fund)</span><span style="font-size:13px;font-family:'JetBrains Mono',monospace;font-weight:600">₹18,560 Cr</span></div>
+          <div class="progress-bar" style="height:10px"><div class="progress-fill" style="width:74%;background:#138808"></div></div>
+          <div style="font-size:11px;color:var(--text-light);margin-top:3px">74% of ₹25,000 Cr annual target maintained</div>
+        </div>
+        <div>
+          <div style="display:flex;justify-content:space-between;margin-bottom:6px"><span style="font-size:13px;font-weight:600;color:var(--navy)">SDRF (State Disaster Response Funds)</span><span style="font-size:13px;font-family:'JetBrains Mono',monospace;font-weight:600">₹42,800 Cr</span></div>
+          <div class="progress-bar" style="height:10px"><div class="progress-fill" style="width:68%;background:#FF8C00"></div></div>
+          <div style="font-size:11px;color:var(--text-light);margin-top:3px">Aggregate across 28 states</div>
+        </div>
+        <div>
+          <div style="display:flex;justify-content:space-between;margin-bottom:6px"><span style="font-size:13px;font-weight:600;color:var(--navy)">PM CARE Fund</span><span style="font-size:13px;font-family:'JetBrains Mono',monospace;font-weight:600">₹9,840 Cr</span></div>
+          <div class="progress-bar" style="height:10px"><div class="progress-fill" style="width:49%;background:#FF8C00"></div></div>
+          <div style="font-size:11px;color:var(--text-light);margin-top:3px">General purpose emergency reserve</div>
+        </div>
+        <div>
+          <div style="display:flex;justify-content:space-between;margin-bottom:6px"><span style="font-size:13px;font-weight:600;color:var(--navy)">Contingency Fund of India</span><span style="font-size:13px;font-family:'JetBrains Mono',monospace;font-weight:600">₹500 Cr</span></div>
+          <div class="progress-bar" style="height:10px"><div class="progress-fill" style="width:100%;background:#138808"></div></div>
+          <div style="font-size:11px;color:var(--text-light);margin-top:3px">Constitutional reserve — Art. 267. Fully maintained.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="grid3" style="margin-bottom:24px">
+    <div class="crisis-item"><div class="crisis-icon">🌊</div><div><div class="crisis-label">Flood Relief Protocol</div><div class="crisis-sub">Northeast & Coastal India | June–Sep 2025 | Pre-positioned: ₹8,400 Cr</div></div><span class="tag tag-orange">Pre-Active</span></div>
+    <div class="crisis-item"><div class="crisis-icon">🔥</div><div><div class="crisis-label">Forest Fire Response</div><div class="crisis-sub">Uttarakhand / HP / Himalayas | March–May 2025 | Reserve: ₹620 Cr</div></div><span class="tag tag-red">Active</span></div>
+    <div class="crisis-item"><div class="crisis-icon">☀</div><div><div class="crisis-label">Drought NREGS Surge</div><div class="crisis-sub">Marathwada, Bundelkhand | 14 districts | Surge: ₹4,200 Cr</div></div><span class="tag tag-orange">Monitoring</span></div>
+    <div class="crisis-item"><div class="crisis-icon">🦠</div><div><div class="crisis-label">Pandemic Preparedness</div><div class="crisis-sub">Health Ministry | ICU surge capacity + vaccine reserve</div></div><span class="tag tag-green">Standby</span></div>
+    <div class="crisis-item"><div class="crisis-icon">🌏</div><div><div class="crisis-label">Earthquake Response</div><div class="crisis-sub">Seismic Zone IV–V states | 48-hr deployment protocol</div></div><span class="tag tag-green">Standby</span></div>
+    <div class="crisis-item"><div class="crisis-icon">⚡</div><div><div class="crisis-label">Grid Failure Protocol</div><div class="crisis-sub">Power sector emergency | MHA + Power Ministry | 6-hr restore SLA</div></div><span class="tag tag-green">Standby</span></div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">Historical Crisis Spending vs Recovery Index (2014–2024)</div>
+    <div class="chart-wrap" style="height:240px">
+      <canvas id="crisisHistChart" role="img" aria-label="Historical crisis spending chart"></canvas>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════ PAGE 7: GAZETTE BUREAU ══════════════ -->
+<div id="page-gazette" class="page">
+  <div class="section-header">
+    <div class="breadcrumb">Sovereign Gateway › Gazette Bureau</div>
+    <h2>The Gazette Bureau</h2>
+    <p>AI Policy Advisor, Inter-Region Competition Rankings, and Dignitary-grade PDF report generation for cabinet and public transparency.</p>
+  </div>
+
+  <div class="subtabs" id="gazette-subtabs">
+    <button class="subtab active" onclick="switchGazetteTab('advisor',this)">AI Policy Advisor</button>
+    <button class="subtab" onclick="switchGazetteTab('rankings',this)">Region Rankings</button>
+    <button class="subtab" onclick="switchGazetteTab('reports',this)">Gazette Reports</button>
+  </div>
+
+  <!-- AI POLICY ADVISOR -->
+  <div id="gz-advisor">
+    <div class="grid2" style="margin-bottom:24px">
+      <div>
+        <div class="ai-chat">
+          <div class="ai-chat-header">
+            <div style="width:36px;height:36px;background:rgba(255,140,0,.2);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:18px">✦</div>
+            <div>
+              <div class="ai-chat-title">BharatAI Policy Advisor</div>
+              <div class="ai-chat-sub">Powered by Claude · Cabinet-Grade Policy Intelligence</div>
+            </div>
+            <div style="margin-left:auto"><span style="display:flex;align-items:center;gap:5px;font-size:12px;color:#44C464"><span class="live-dot"></span>Active</span></div>
+          </div>
+          <div class="ai-chat-body" id="ai-chat-body">
+            <div class="ai-msg bot">Namaste. I am BharatAI, your sovereign policy advisor. I can analyze budget allocations, generate policy briefs, assess fiscal risks, and provide data-backed strategic recommendations. How may I assist you today?</div>
+          </div>
+          <div class="ai-chat-input">
+            <input class="ai-input-field" id="ai-input" placeholder="Ask a budget policy question..." onkeydown="if(event.key==='Enter')sendAIMessage()">
+            <button class="btn btn-primary btn-sm" onclick="sendAIMessage()">Send</button>
+          </div>
+        </div>
+        <div style="display:flex;gap:8px;margin-top:12px;flex-wrap:wrap">
+          <button class="btn btn-outline btn-sm" onclick="setAIPrompt('What should healthcare allocation be in FY2026-27?')">Healthcare FY26</button>
+          <button class="btn btn-outline btn-sm" onclick="setAIPrompt('Analyze the fiscal risk of current subsidy levels')">Subsidy Risk</button>
+          <button class="btn btn-outline btn-sm" onclick="setAIPrompt('Which states need emergency budget top-up?')">State Gaps</button>
+          <button class="btn btn-outline btn-sm" onclick="setAIPrompt('Generate a policy brief on education funding')">Edu Brief</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">5-Year Allocation Projection (₹ Lakh Crore)</div>
+        <div class="chart-wrap" style="height:200px">
+          <canvas id="projChart" role="img" aria-label="5-year projection chart"></canvas>
+        </div>
+        <div class="grid3" style="margin-top:16px">
+          <div style="text-align:center;background:#F0F4FA;border-radius:8px;padding:12px"><div style="font-size:11px;color:var(--text-light);text-transform:uppercase;letter-spacing:.5px">Model Accuracy</div><div style="font-family:'Playfair Display',serif;font-size:20px;color:var(--success)">91.4%</div></div>
+          <div style="text-align:center;background:#F0F4FA;border-radius:8px;padding:12px"><div style="font-size:11px;color:var(--text-light);text-transform:uppercase;letter-spacing:.5px">Recommendations</div><div style="font-family:'Playfair Display',serif;font-size:20px;color:var(--navy)">47</div></div>
+          <div style="text-align:center;background:#F0F4FA;border-radius:8px;padding:12px"><div style="font-size:11px;color:var(--text-light);text-transform:uppercase;letter-spacing:.5px">GDP Impact</div><div style="font-family:'Playfair Display',serif;font-size:20px;color:var(--warning)">+0.8%</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- REGION RANKINGS -->
+  <div id="gz-rankings" style="display:none">
+    <div class="alert alert-info" style="margin-bottom:20px">
+      <span>ℹ</span>
+      <div><strong>Inter-Region Competition System:</strong> Administrative zones ranked by composite score: fund utilisation (35%) + efficiency metric (25%) + outcome delivery (25%) + transparency index (15%). Updated quarterly.</div>
+    </div>
+    <div class="grid2" style="margin-bottom:24px">
+      <div class="card">
+        <div class="card-title">State Efficiency Rankings — Q4 FY 2024-25</div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Rank</th><th>State</th><th>Utilisation</th><th>Outcome Score</th><th>Composite</th><th>YoY</th></tr></thead>
+            <tbody id="rankingsTable"></tbody>
+          </table>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-title">Composite Score Distribution</div>
+        <div class="chart-wrap" style="height:300px">
+          <canvas id="rankingsChart" role="img" aria-label="State rankings chart"></canvas>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- GAZETTE REPORTS -->
+  <div id="gz-reports" style="display:none">
+    <div class="card" style="margin-bottom:24px;background:linear-gradient(135deg,#0B1F3A,#142850);border:none">
+      <div style="display:flex;align-items:center;gap:16px;margin-bottom:20px">
+        <div style="font-size:32px">📜</div>
+        <div>
+          <div style="font-size:11px;color:var(--saffron);font-weight:700;text-transform:uppercase;letter-spacing:1px;margin-bottom:4px">Gazette of India — Official Reports</div>
+          <div style="font-size:18px;color:#fff;font-family:'Playfair Display',serif">Dignitary-Grade PDF Report Generator</div>
+          <div style="font-size:13px;color:#7A9AAF;margin-top:4px">AI-generated formal reports meeting Cabinet Secretariat standards</div>
+        </div>
+      </div>
+      <div class="grid3">
+        <div style="background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);border-radius:8px;padding:14px">
+          <div style="font-size:12px;color:var(--saffron-light);font-weight:600;margin-bottom:6px">Report Type</div>
+          <select style="width:100%;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.2);color:#fff;padding:8px;border-radius:6px;font-family:'Source Sans 3',sans-serif;font-size:13px">
+            <option>Annual Budget Review</option>
+            <option>Sector Deep-Dive</option>
+            <option>State Performance Report</option>
+            <option>Crisis Assessment</option>
+            <option>Mid-Year Fiscal Review</option>
+          </select>
+        </div>
+        <div style="background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);border-radius:8px;padding:14px">
+          <div style="font-size:12px;color:var(--saffron-light);font-weight:600;margin-bottom:6px">Classification</div>
+          <select style="width:100%;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.2);color:#fff;padding:8px;border-radius:6px;font-family:'Source Sans 3',sans-serif;font-size:13px">
+            <option>Public (RTI Compliant)</option>
+            <option>Official Use Only</option>
+            <option>Confidential</option>
+            <option>Cabinet Restricted</option>
+          </select>
+        </div>
+        <div style="background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);border-radius:8px;padding:14px">
+          <div style="font-size:12px;color:var(--saffron-light);font-weight:600;margin-bottom:6px">Generate</div>
+          <button class="btn btn-saffron" style="width:100%" onclick="generateReport()">📄 Generate PDF Report</button>
+        </div>
+      </div>
+    </div>
+
+    <div id="gazette-docs-list"></div>
+
+    <div class="card">
+      <div class="card-title">Recent Gazette Publications</div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Report Title</th><th>Date</th><th>Classification</th><th>Pages</th><th>Status</th><th>Actions</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Union Budget FY2024-25 — Annual Review</strong></td><td>Apr 10, 2025</td><td><span class="tag tag-green">Public</span></td><td>148</td><td><span class="tag tag-green">Published</span></td><td><button class="btn btn-sm btn-outline" onclick="downloadReport()">↓ Download</button></td></tr>
+            <tr><td><strong>Healthcare Sector Deep-Dive & Gap Analysis</strong></td><td>Mar 28, 2025</td><td><span class="tag tag-blue">Official Use</span></td><td>62</td><td><span class="tag tag-green">Published</span></td><td><button class="btn btn-sm btn-outline" onclick="downloadReport()">↓ Download</button></td></tr>
+            <tr><td><strong>Tribal Sub-Plan Compliance Report — Gondia Protocol</strong></td><td>Mar 15, 2025</td><td><span class="tag tag-orange">Confidential</span></td><td>84</td><td><span class="tag tag-green">Published</span></td><td><button class="btn btn-sm btn-outline" onclick="downloadReport()">↓ Download</button></td></tr>
+            <tr><td><strong>Aspirational Districts Progress Report 2024</strong></td><td>Feb 20, 2025</td><td><span class="tag tag-green">Public</span></td><td>196</td><td><span class="tag tag-green">Published</span></td><td><button class="btn btn-sm btn-outline" onclick="downloadReport()">↓ Download</button></td></tr>
+            <tr><td><strong>Mid-Year Fiscal Review FY2024-25</strong></td><td>Jan 8, 2025</td><td><span class="tag tag-orange">Cabinet</span></td><td>42</td><td><span class="tag tag-green">Published</span></td><td><button class="btn btn-sm btn-outline" onclick="downloadReport()">↓ Download</button></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="footer-nav">
+  <strong style="color:#fff">BharatBudget AI</strong> — Ministry of Finance, Government of India &nbsp;|&nbsp;
+  <span style="color:var(--saffron)">Data: OpenBudgetsIndia · NITI Aayog · Planning Commission · RBI · CAG</span> &nbsp;|&nbsp;
+  FY 2024-25 &nbsp;|&nbsp; For policy use only &nbsp;|&nbsp; © 2025
+</div>
+
+<script>
+// ═══════════════════════════════════════════════
+// PAGE NAVIGATION
+// ═══════════════════════════════════════════════
+function showPage(id, btn) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById('page-' + id).classList.add('active');
+  if (btn) btn.classList.add('active');
+  const inits = {
+    command: initCommand,
+    sandbox: initSandbox,
+    ethno: initEthno,
+    markets: initMarkets,
+    crisis: initCrisis,
+    gazette: initGazette
+  };
+  if (inits[id]) inits[id]();
+}
+
+// ═══════════════════════════════════════════════
+// HOME / GIS MAP
+// ═══════════════════════════════════════════════
+const stateNodes = [
+  {name:'Rajasthan',x:0.28,y:0.32,r:14,color:'#FF8C00',alloc:175000,pc:22300,hdi:0.63},
+  {name:'Maharashtra',x:0.36,y:0.52,r:16,color:'#27AE60',alloc:420000,pc:33800,hdi:0.76},
+  {name:'Uttar Pradesh',x:0.46,y:0.30,r:18,color:'#E53E3E',alloc:385000,pc:16800,hdi:0.60},
+  {name:'Madhya Pradesh',x:0.40,y:0.42,r:15,color:'#FF8C00',alloc:162000,pc:19700,hdi:0.62},
+  {name:'Bihar',x:0.54,y:0.33,r:14,color:'#E53E3E',alloc:138000,pc:11600,hdi:0.57},
+  {name:'West Bengal',x:0.60,y:0.38,r:13,color:'#FF8C00',alloc:168000,pc:17300,hdi:0.68},
+  {name:'Tamil Nadu',x:0.44,y:0.72,r:13,color:'#27AE60',alloc:218000,pc:28900,hdi:0.79},
+  {name:'Karnataka',x:0.38,y:0.64,r:14,color:'#27AE60',alloc:211000,pc:31200,hdi:0.75},
+  {name:'Andhra Pradesh',x:0.46,y:0.63,r:12,color:'#27AE60',alloc:145000,pc:27100,hdi:0.72},
+  {name:'Gujarat',x:0.24,y:0.43,r:13,color:'#27AE60',alloc:196000,pc:29400,hdi:0.74},
+  {name:'Chhattisgarh',x:0.48,y:0.48,r:11,color:'#9b59b6',alloc:98000,pc:18400,hdi:0.64},
+  {name:'Jharkhand',x:0.56,y:0.42,r:10,color:'#9b59b6',alloc:74000,pc:16200,hdi:0.59},
+  {name:'Odisha',x:0.56,y:0.52,r:12,color:'#FF8C00',alloc:128000,pc:22100,hdi:0.66},
+  {name:'Punjab',x:0.34,y:0.20,r:10,color:'#27AE60',alloc:94000,pc:31400,hdi:0.77},
+  {name:'Assam',x:0.70,y:0.28,r:10,color:'#FF8C00',alloc:82000,pc:21100,hdi:0.61},
+];
+
+let currentMapLayer = 'allocation';
+function setMapLayer(layer) {
+  currentMapLayer = layer;
+  drawGISMap();
+}
+
+function drawGISMap() {
+  const canvas = document.getElementById('gisCanvas');
+  if (!canvas) return;
+  const container = canvas.parentElement;
+  canvas.width = container.offsetWidth;
+  canvas.height = container.offsetHeight;
+  const ctx = canvas.getContext('2d');
+  const W = canvas.width, H = canvas.height;
+
+  // Background
+  ctx.clearRect(0, 0, W, H);
+
+  // Draw India outline (simplified)
+  ctx.beginPath();
+  ctx.strokeStyle = 'rgba(255,140,0,0.15)';
+  ctx.lineWidth = 1;
+  for (let i = 0; i < 60; i++) {
+    const angle = (i / 60) * Math.PI * 2;
+    const rx = W * 0.25 * (1 + 0.3 * Math.sin(angle * 3));
+    const ry = H * 0.35 * (1 + 0.2 * Math.cos(angle * 2));
+    const x = W * 0.45 + rx * Math.cos(angle);
+    const y = H * 0.48 + ry * Math.sin(angle);
+    i === 0 ? ctx.moveTo(x, y) : ctx.lineTo(x, y);
+  }
+  ctx.stroke();
+
+  // Grid lines
+  ctx.strokeStyle = 'rgba(255,255,255,0.04)';
+  ctx.lineWidth = 1;
+  for (let i = 1; i < 6; i++) {
+    ctx.beginPath(); ctx.moveTo(W * i / 6, 0); ctx.lineTo(W * i / 6, H); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(0, H * i / 6); ctx.lineTo(W, H * i / 6); ctx.stroke();
+  }
+
+  stateNodes.forEach(s => {
+    const x = s.x * W;
+    const y = s.y * H;
+
+    let color = s.color;
+    if (currentMapLayer === 'hdi') {
+      color = s.hdi > 0.73 ? '#27AE60' : s.hdi > 0.65 ? '#FF8C00' : '#E53E3E';
+    } else if (currentMapLayer === 'density') {
+      color = ['Uttar Pradesh','Bihar','West Bengal'].includes(s.name) ? '#E53E3E' :
+               ['Maharashtra','Tamil Nadu'].includes(s.name) ? '#FF8C00' : '#1A56DB';
+    }
+
+    // Glow
+    const grd = ctx.createRadialGradient(x, y, 0, x, y, s.r * 2.5);
+    grd.addColorStop(0, color + '44');
+    grd.addColorStop(1, 'transparent');
+    ctx.beginPath();
+    ctx.arc(x, y, s.r * 2.5, 0, Math.PI * 2);
+    ctx.fillStyle = grd;
+    ctx.fill();
+
+    // Circle
+    ctx.beginPath();
+    ctx.arc(x, y, s.r, 0, Math.PI * 2);
+    ctx.fillStyle = color + 'CC';
+    ctx.fill();
+    ctx.strokeStyle = '#fff';
+    ctx.lineWidth = 1.5;
+    ctx.stroke();
+
+    // Label
+    ctx.fillStyle = '#fff';
+    ctx.font = `600 ${Math.max(8, s.r * 0.55)}px 'Source Sans 3', sans-serif`;
+    ctx.textAlign = 'center';
+    ctx.fillText(s.name.substring(0, 3), x, y + s.r + 11);
+  });
+}
+
+// Heatmap
+const heatmapStates = [
+  'MH','UP','TN','KA','GJ','RJ','MP','WB','AP','BR','OR','CG','JH','PB','AS',
+  'HR','UK','HP','JK','KL','GA','MN','ML','MZ','NL','TR','SK','AR'
+];
+const heatmapData = {
+  funding:   [9,3,7,8,8,5,4,5,7,2,5,3,2,9,4,7,6,5,4,9,8,3,4,5,3,4,6,2],
+  literacy:  [8,4,9,8,8,6,6,7,7,4,6,5,4,9,7,8,7,8,7,9,9,8,8,9,8,8,8,7],
+  infra:     [7,3,8,7,8,5,5,6,7,2,5,3,2,8,5,7,6,5,4,8,7,3,4,5,3,4,5,2],
+  density:   [9,9,8,7,6,7,7,9,8,9,7,4,5,9,6,9,5,3,2,8,9,4,3,2,2,5,2,1]
+};
+const heatColors = ['#E53E3E','#E65100','#F57C00','#FFA000','#1565C0','#1976D2','#1E88E5','#42A5F5','#1a237e','#283593'];
+function getHeatColor(val) {
+  if (val <= 2) return '#E53E3E';
+  if (val <= 4) return '#FF8C00';
+  if (val <= 6) return '#1565C0';
+  if (val <= 8) return '#283593';
+  return '#1a237e';
+}
+function switchHeatmap(type, btn) {
+  document.querySelectorAll('.subtab').forEach(b => b.classList.remove('active'));
+  if(btn) btn.classList.add('active');
+  const grid = document.getElementById('heatmap-grid');
+  const vals = heatmapData[type] || heatmapData.funding;
+  grid.innerHTML = heatmapStates.map((s, i) =>
+    `<div class="heatmap-cell" style="background:${getHeatColor(vals[i])};" title="${s}: ${vals[i]}/10">
+      <div class="heatmap-label">${s}</div>
+      <div class="heatmap-val">${vals[i]}/10</div>
+    </div>`
+  ).join('');
+}
+
+// HOME INIT
+document.addEventListener('DOMContentLoaded', () => {
+  setTimeout(drawGISMap, 100);
+  switchHeatmap('funding', null);
+  animateClock();
+});
+
+function animateClock() {
+  const gdp = document.getElementById('gdp-clock');
+  if (!gdp) return;
+  let base = 295.8;
+  setInterval(() => {
+    base += 0.001;
+    if(gdp) gdp.textContent = '₹' + base.toFixed(1) + ' Tn';
+  }, 2000);
+}
+
+// ═══════════════════════════════════════════════
+// COMMAND DASHBOARD
+// ═══════════════════════════════════════════════
+let cmdInit = false;
+function initCommand() {
+  if (cmdInit) return; cmdInit = true;
+
+  new Chart(document.getElementById('paradoxChart'), {
+    type: 'bar',
+    data: {
+      labels: ['Chhattisgarh','Jharkhand','Odisha','Meghalaya','Arunachal','Nagaland'],
+      datasets: [
+        {label:'Resource Index (scaled)',data:[88,82,79,71,65,58],backgroundColor:'#9b59b6',borderRadius:4},
+        {label:'GDP per capita (₹K)',data:[11.2,10.8,13.4,8.9,12.1,7.4],backgroundColor:'#FF8C00',borderRadius:4}
+      ]
+    },
+    options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}},
+      scales:{y:{ticks:{callback:v=>v}}}}
+  });
+
+  new Chart(document.getElementById('cmdRadar'), {
+    type: 'radar',
+    data: {
+      labels: ['Healthcare','Education','Infrastructure','Agriculture','Social Welfare','Environment'],
+      datasets: [
+        {label:'2024-25',data:[62,71,78,55,69,48],borderColor:'#FF8C00',backgroundColor:'rgba(255,140,0,.12)',pointBackgroundColor:'#FF8C00',borderWidth:2},
+        {label:'Target',data:[80,85,85,75,80,70],borderColor:'#0B1F3A',backgroundColor:'rgba(11,31,58,.05)',pointBackgroundColor:'#0B1F3A',borderDash:[5,3],borderWidth:2}
+      ]
+    },
+    options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}},scales:{r:{min:0,max:100}}}
+  });
+
+  new Chart(document.getElementById('cmdTrend'), {
+    type:'line',
+    data:{
+      labels:['FY20','FY21','FY22','FY23','FY24','FY25'],
+      datasets:[
+        {label:'Total Budget',data:[27.86,30.42,34.83,41.87,45.03,48.21],borderColor:'#0B1F3A',backgroundColor:'rgba(11,31,58,.06)',tension:.4,fill:true,borderWidth:2,pointBackgroundColor:'#0B1F3A'},
+        {label:'Capital Expenditure',data:[3.37,4.39,5.54,7.28,9.50,11.11],borderColor:'#FF8C00',backgroundColor:'rgba(255,140,0,.06)',tension:.4,fill:true,borderWidth:2,pointBackgroundColor:'#FF8C00',borderDash:[6,3]}
+      ]
+    },
+    options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}},scales:{y:{ticks:{callback:v=>'₹'+v+'L Cr'}}}}
+  });
+
+  new Chart(document.getElementById('cmdAllocUtil'), {
+    type:'bar',
+    data:{
+      labels:['Infra','Defence','Rural Dev','Agri','Edu','Health'],
+      datasets:[
+        {label:'Allocated %',data:[20.3,13.0,11.1,6.3,5.2,3.8],backgroundColor:'#0B1F3A',borderRadius:4},
+        {label:'Utilised %',data:[17.8,12.9,9.6,5.4,4.9,3.3],backgroundColor:'#FF8C00',borderRadius:4}
+      ]
+    },
+    options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}},scales:{y:{ticks:{callback:v=>v+'%'}}}}
+  });
+}
+
+// ═══════════════════════════════════════════════
+// SANDBOX
+// ═══════════════════════════════════════════════
+const simSectors = [
+  {name:'Healthcare',base:90958,color:'#FF8C00',icon:'🏥'},
+  {name:'Education',base:125638,color:'#0B1F3A',icon:'🎓'},
+  {name:'Agriculture',base:151851,color:'#138808',icon:'🌾'},
+  {name:'Infrastructure',base:978000,color:'#1A56DB',icon:'🏗'},
+  {name:'Rural Development',base:265808,color:'#6A1B9A',icon:'🏘'},
+  {name:'Defence',base:621940,color:'#555',icon:'🛡'},
+];
+let simChartObj = null, sandboxInit = false;
+
+function initSandbox() {
+  if (sandboxInit) return; sandboxInit = true;
+  const cont = document.getElementById('simulator-sectors');
+  simSectors.forEach((s, i) => {
+    cont.innerHTML += `<div class="scenario-sector">
+      <div class="scenario-sector-header">
+        <div class="scenario-sector-name">${s.icon} ${s.name}</div>
+        <div class="scenario-values">
+          <div class="val-base">Base: ₹${Math.round(s.base/1000)}K Cr</div>
+          <div class="val-current" id="cur-${i}">₹${Math.round(s.base/1000)}K Cr</div>
+          <div class="val-delta" id="delta-${i}" style="color:#888">+0%</div>
+        </div>
+      </div>
+      <input type="range" min="-30" max="40" value="0" step="1" id="slider-${i}" oninput="updateSlider(${i})" style="accent-color:${s.color}">
+    </div>`;
+  });
+  renderSimChart();
+  initOppCost();
+  initFreebie();
+  initXAI();
+}
+
+function switchSandboxTab(name, btn) {
+  ['whatif','oppcost','freebie','xai'].forEach(t => {
+    const el = document.getElementById('sb-'+t);
+    if(el) el.style.display = 'none';
+  });
+  document.getElementById('sb-'+name).style.display = 'block';
+  document.querySelectorAll('#sandbox-subtabs .subtab').forEach(b => b.classList.remove('active'));
+  if(btn) btn.classList.add('active');
+}
+
+function updateSlider(idx) {
+  const val = parseInt(document.getElementById('slider-' + idx).value);
+  const newVal = Math.round(simSectors[idx].base * (1 + val/100));
+  document.getElementById('cur-' + idx).textContent = '₹' + Math.round(newVal/1000) + 'K Cr';
+  const delta = val >= 0 ? '+' + val + '%' : val + '%';
+  document.getElementById('delta-' + idx).textContent = delta;
+  document.getElementById('delta-' + idx).style.color = val > 0 ? '#27AE60' : val < 0 ? '#E53E3E' : '#888';
+  renderSimChart();
+  updateBudgetMeter();
+}
+
+function updateBudgetMeter() {
+  let total = 0;
+  simSectors.forEach((s, i) => {
+    const v = parseInt(document.getElementById('slider-'+i).value) || 0;
+    total += s.base * (1 + v/100);
+  });
+  const delta = Math.round(total - simSectors.reduce((a, s) => a + s.base, 0));
+  const el = document.getElementById('reallDelta');
+  if(el) {
+    el.textContent = (delta >= 0 ? '+₹' : '−₹') + Math.abs(delta).toLocaleString() + ' Cr';
+    el.style.color = delta <= 0 ? '#27AE60' : '#E53E3E';
+  }
+}
+
+function renderSimChart() {
+  const ctx = document.getElementById('simChart');
+  if(!ctx) return;
+  const baseVals = simSectors.map(s => Math.round(s.base/1000));
+  const simVals = simSectors.map((s, i) => {
+    const v = parseInt(document.getElementById('slider-'+i)?.value) || 0;
+    return Math.round(s.base * (1+v/100)/1000);
+  });
+  if (simChartObj) { simChartObj.data.datasets[1].data = simVals; simChartObj.update('none'); return; }
+  simChartObj = new Chart(ctx, {
+    type:'bar',
+    data:{
+      labels: simSectors.map(s => s.name),
+      datasets:[
+        {label:'Base',data:baseVals,backgroundColor:'#DDE4F0',borderRadius:4},
+        {label:'Simulated',data:simVals,backgroundColor:simSectors.map(s=>s.color),borderRadius:4}
+      ]
+    },
+    options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}},scales:{y:{ticks:{callback:v=>'₹'+v+'K Cr'}}}}
+  });
+}
+
+function runSimulation() {
+  const sliders = simSectors.map((s, i) => parseInt(document.getElementById('slider-'+i).value) || 0);
+  const netChange = sliders.reduce((a, v, i) => a + simSectors[i].base * v/100, 0);
+  const gdpImpact = (netChange / 4820000 * 0.6).toFixed(2);
+  const jobsCreated = Math.round(netChange / 10000000 * 420000);
+  const hdiChange = (netChange / 4820000 * 0.04).toFixed(3);
+  const result = document.getElementById('simResult');
+  if(result) {
+    result.style.display = 'block';
+    document.getElementById('simGrid').innerHTML = `
+      <div class="sim-item"><div class="sim-item-label">GDP Impact</div><div class="sim-item-val ${gdpImpact>=0?'positive':'negative'}">${gdpImpact>=0?'+':''}${gdpImpact}%</div></div>
+      <div class="sim-item"><div class="sim-item-label">Jobs Created</div><div class="sim-item-val positive">+${Math.abs(jobsCreated).toLocaleString()}</div></div>
+      <div class="sim-item"><div class="sim-item-label">HDI Change</div><div class="sim-item-val positive">+${hdiChange}</div></div>
+    `;
+    const explains = sliders.map((v, i) => v !== 0 ? `${simSectors[i].name} ${v > 0 ? 'increased' : 'decreased'} by ${Math.abs(v)}%` : '').filter(Boolean);
+    document.getElementById('simExplain').innerHTML = explains.length
+      ? `<strong style="color:var(--saffron-light)">Rationale:</strong> ${explains.join(', ')}. Based on historical fiscal multiplier analysis 2010–2024.`
+      : 'Adjust sliders above to see rationale.';
+  }
+}
+
+function resetSliders() {
+  simSectors.forEach((_, i) => { document.getElementById('slider-'+i).value = 0; updateSlider(i); });
+  const r = document.getElementById('simResult');
+  if(r) r.style.display = 'none';
+  updateBudgetMeter();
+}
+
+function initOppCost() {
+  const list = document.getElementById('opp-cost-list');
+  if(!list || list.innerHTML) return;
+  const data = [
+    {sector:'Infrastructure',change:-2.1,cr:-20538},
+    {sector:'Defence',change:-0.8,cr:-4976},
+    {sector:'Rural Development',change:-0.6,cr:-1595},
+    {sector:'Healthcare',change:+15,cr:+13644},
+    {sector:'Agriculture',change:-0.5,cr:-759},
+  ];
+  data.forEach(d => {
+    list.innerHTML += `<div class="opp-cost-item ${d.change>0?'gain':''}">
+      <div class="opp-cost-sector">${d.change>0?'↑':'↓'} ${d.sector}</div>
+      <div class="opp-cost-val" style="color:${d.change>0?'#27AE60':'#E53E3E'}">${d.change>0?'+':''}${d.change}%</div>
+      <div style="font-size:12px;color:var(--text-light)">₹${Math.abs(d.cr).toLocaleString()} Cr ${d.change>0?'added':'freed'}</div>
+    </div>`;
+  });
+  new Chart(document.getElementById('oppCostChart'), {
+    type:'bar',
+    data:{
+      labels:['Infrastructure','Defence','Rural Dev','Agriculture','Healthcare (Net)'],
+      datasets:[{data:[-20538,-4976,-1595,-759,13644],
+        backgroundColor:d=>(d.raw>=0?'#27AE60':'#E53E3E'),borderRadius:4}]
+    },
+    options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}},
+      scales:{y:{ticks:{callback:v=>'₹'+v.toLocaleString()}}}}
+  });
+  new Chart(document.getElementById('socialMultiplierChart'), {
+    type:'bar',
+    data:{
+      labels:['Healthcare','Education','Rural Infra','Urban Infra','Agriculture','Defence','Subsidies'],
+      datasets:[{data:[4.2,3.8,3.1,2.6,2.2,1.4,0.8],
+        backgroundColor:['#27AE60','#27AE60','#1A56DB','#1A56DB','#FF8C00','#888','#E53E3E'],borderRadius:4}]
+    },
+    options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}},
+      scales:{y:{title:{display:true,text:'₹ GDP + HDI gain per ₹1 spent'}}},indexAxis:'y'}
+  });
+}
+
+function initFreebie() {
+  const c = document.getElementById('freebieChart');
+  if(!c || c._init) return; c._init = true;
+  new Chart(c, {
+    type:'line',
+    data:{
+      labels:['FY22','FY23','FY24','FY25','FY26(P)','FY27(P)','FY28(P)'],
+      datasets:[
+        {label:'With Current Freebies',data:[5.4,5.2,5.1,5.0,5.2,5.8,6.4],borderColor:'#E53E3E',tension:.4,borderWidth:2,pointBackgroundColor:'#E53E3E'},
+        {label:'Without Freebies (Targeted)',data:[5.4,5.0,4.7,4.5,4.2,3.9,3.6],borderColor:'#27AE60',tension:.4,borderWidth:2,pointBackgroundColor:'#27AE60',borderDash:[5,3]},
+      ]
+    },
+    options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}},
+      scales:{y:{title:{display:true,text:'Fiscal Deficit % of GDP'},min:3,max:7}}}
+  });
+}
+
+function initXAI() {
+  const cont = document.getElementById('xai-cards-container');
+  if(!cont || cont.innerHTML) return;
+  const xaiData = [
+    {title:'Increase Healthcare to 2.5% of GDP',confidence:89,
+     factors:[
+       {name:'Current HDI Deficiency',weight:91,color:'#E53E3E'},
+       {name:'Historical Spend Correlation',weight:84,color:'#FF8C00'},
+       {name:'Peer Nation Benchmark (BRICS)',weight:78,color:'#1A56DB'},
+       {name:'Multiplier Effect (4.2x)',weight:72,color:'#138808'},
+       {name:'State Capacity to Absorb',weight:61,color:'#6A1B9A'},
+     ],
+     rationale:'The gradient boosting model assigns highest importance to current HDI deficiency gap. States with HDI < 0.65 show 3.4x higher return on healthcare investment. BRICS benchmark analysis confirms India spends 61% below the group average despite comparable economic scale.'},
+    {title:'Equalisation Fund for 112 Aspirational Districts',confidence:83,
+     factors:[
+       {name:'Compound Deprivation Index',weight:88,color:'#E53E3E'},
+       {name:'Per-capita Gap from National Avg',weight:82,color:'#FF8C00'},
+       {name:'Infrastructure Deficit Score',weight:74,color:'#1A56DB'},
+       {name:'Education Outcome Lag',weight:68,color:'#138808'},
+       {name:'Fiscal Capacity of Host State',weight:55,color:'#6A1B9A'},
+     ],
+     rationale:'K-means clustering identifies 112 districts with compound deprivation index > 0.65 across 5 dimensions. These districts currently receive 12% below national per-capita average despite requiring 23% above. Needs-weighted formula would close HDI gap by 0.06 in 3 years (r=0.79, p<0.001).'},
+  ];
+  xaiData.forEach(xai => {
+    cont.innerHTML += `<div class="xai-card">
+      <div class="xai-header">
+        <div class="xai-icon">✦</div>
+        <div>
+          <div class="xai-title">${xai.title}</div>
+          <div class="xai-sub">Confidence Score: ${xai.confidence}% | Ensemble Model: Random Forest + Gradient Boosting</div>
+        </div>
+        <div style="margin-left:auto"><span class="tag tag-green">${xai.confidence}% Confidence</span></div>
+      </div>
+      <div style="margin-bottom:14px">
+        ${xai.factors.map(f => `<div class="xai-factor">
+          <div class="xai-factor-name">${f.name}</div>
+          <div class="xai-factor-bar"><div class="xai-factor-fill" style="width:${f.weight}%;background:${f.color}"></div></div>
+          <div class="xai-factor-pct">${f.weight}%</div>
+        </div>`).join('')}
+      </div>
+      <div style="background:#F7F8FC;border-radius:6px;padding:12px;font-size:12px;color:var(--text-mid);line-height:1.6;border-left:3px solid var(--saffron)">
+        <strong style="color:var(--navy)">Reasoning Brief:</strong> ${xai.rationale}
+      </div>
+    </div>`;
+  });
+}
+
+// ═══════════════════════════════════════════════
+// ETHNO-GEOGRAPHIC
+// ═══════════════════════════════════════════════
+let ethnoInit = false;
+function initEthno() {
+  if(ethnoInit) return; ethnoInit = true;
+  new Chart(document.getElementById('tribalChart'), {
+    type:'bar',
+    data:{
+      labels:['Jharkhand','Chhattisgarh','Odisha','MP','Maharashtra','Gujarat','Rajasthan','Assam'],
+      datasets:[
+        {label:'Budget Allocation (₹K Cr)',data:[14.2,18.6,22.4,28.1,32.4,18.8,12.6,10.2],backgroundColor:'#6A1B9A',borderRadius:4},
+        {label:'Protection Index (0-100)',data:[38,52,58,71,72,69,55,44],backgroundColor:'rgba(19,136,8,0.6)',borderRadius:4}
+      ]
+    },
+    options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}},
+      scales:{y:{title:{display:true,text:'₹K Cr / Protection Score'}}}}
+  });
+  new Chart(document.getElementById('tribalTrendChart'), {
+    type:'line',
+    data:{
+      labels:['FY18','FY19','FY20','FY21','FY22','FY23','FY24','FY25'],
+      datasets:[
+        {label:'Tribal Sub-Plan Budget (₹K Cr)',data:[52,59,68,71,78,84,90,99],borderColor:'#6A1B9A',backgroundColor:'rgba(106,27,154,.08)',tension:.4,fill:true,borderWidth:2,pointBackgroundColor:'#6A1B9A'},
+        {label:'Tribal Population Share (%)',data:[8.6,8.6,8.6,8.6,8.6,8.6,8.6,8.6],borderColor:'#E53E3E',borderDash:[5,3],borderWidth:1.5,pointBackgroundColor:'#E53E3E'},
+      ]
+    },
+    options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}},
+      scales:{y:{title:{display:true,text:'₹K Cr / Population %'}}}}
+  });
+}
+
+// ═══════════════════════════════════════════════
+// MARKETS
+// ═══════════════════════════════════════════════
+let marketsInit = false;
+function initMarkets() {
+  if(marketsInit) return; marketsInit = true;
+
+  // Ticker
+  const tickerData = [
+    {name:'Nifty 50',val:'24,831',chg:'+0.84%',pos:true},
+    {name:'Sensex',val:'81,463',chg:'+0.79%',pos:true},
+    {name:'Nifty Bank',val:'52,840',chg:'+1.12%',pos:true},
+    {name:'Nifty IT',val:'38,420',chg:'-0.32%',pos:false},
+    {name:'Nifty Pharma',val:'19,640',chg:'+2.18%',pos:true},
+    {name:'Nifty Infra',val:'8,920',chg:'+1.45%',pos:true},
+    {name:'Nifty PSU Bank',val:'6,840',chg:'+0.68%',pos:true},
+    {name:'Nifty Metal',val:'9,210',chg:'-1.24%',pos:false},
+  ];
+  const track = document.getElementById('ticker-track');
+  const html = tickerData.map(t =>
+    `<div class="ticker-item"><span class="ticker-name">${t.name}</span><span class="ticker-val">${t.val}</span><span class="ticker-chg" style="color:${t.pos?'#6FCF97':'#EB5757'}">${t.chg}</span></div>`
+  ).join('');
+  track.innerHTML = html + html; // duplicate for infinite scroll
+
+  new Chart(document.getElementById('marketSentiment'), {
+    type:'bar',
+    data:{
+      labels:['Defence','Roads/Infra','Railways','Healthcare','Pharma','Agriculture','IT/Digital','PSU Banks'],
+      datasets:[
+        {label:'Budget Allocation Change %',data:[4.7,2.8,5.8,12.9,8.3,6.3,18.4,3.2],backgroundColor:'#0B1F3A',borderRadius:4},
+        {label:'Sectoral Index Change %',data:[6.2,5.1,8.4,14.8,10.2,4.8,22.1,4.6],backgroundColor:'#FF8C00',borderRadius:4}
+      ]
+    },
+    options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}},
+      scales:{y:{ticks:{callback:v=>v+'%'}}}}
+  });
+
+  new Chart(document.getElementById('fiiDiiChart'), {
+    type:'line',
+    data:{
+      labels:['4.0%','4.2%','4.5%','4.8%','5.1%','5.5%'],
+      datasets:[
+        {label:'FII Flow (₹K Cr)',data:[18.4,14.2,8.8,4.2,-2.8,-9.4],borderColor:'#1A56DB',tension:.4,borderWidth:2,pointBackgroundColor:'#1A56DB'},
+        {label:'DII Flow (₹K Cr)',data:[4.2,5.8,8.4,10.2,8.8,7.6],borderColor:'#138808',tension:.4,borderWidth:2,pointBackgroundColor:'#138808',borderDash:[5,3]},
+      ]
+    },
+    options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}},
+      scales:{x:{title:{display:true,text:'Fiscal Deficit Scenario (% GDP)'}},y:{ticks:{callback:v=>'₹'+v+'K Cr'}}}}
+  });
+
+  new Chart(document.getElementById('policyMarketChart'), {
+    type:'scatter',
+    data:{
+      datasets:[
+        {label:'Capital Expenditure vs Market',data:[{x:6.1,y:2.1},{x:16.9,y:4.8},{x:5.8,y:1.9},{x:12.9,y:3.2},{x:8.3,y:2.4}],backgroundColor:'#FF8C00',pointRadius:8},
+        {label:'Healthcare Spend vs Pharma',data:[{x:4.2,y:1.1},{x:12.9,y:3.4},{x:8.3,y:2.2}],backgroundColor:'#1A56DB',pointRadius:8},
+      ]
+    },
+    options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}},
+      scales:{x:{title:{display:true,text:'Budget Increase %'}},y:{title:{display:true,text:'Sector Index Move %'}}}}
+  });
+}
+
+// ═══════════════════════════════════════════════
+// CRISIS
+// ═══════════════════════════════════════════════
+let crisisInit = false;
+function initCrisis() {
+  if(crisisInit) return; crisisInit = true;
+
+  new Chart(document.getElementById('predictiveReliefChart'), {
+    type:'bar',
+    data:{
+      labels:['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'],
+      datasets:[
+        {label:'Historical Avg Disaster Relief',data:[120,90,140,220,380,1840,2640,2120,1180,420,180,140],backgroundColor:'rgba(26,90,219,.5)',borderRadius:3},
+        {label:'AI Predicted 2025',data:[140,100,160,280,480,2200,3100,2600,1400,520,200,160],backgroundColor:'#FF8C00',borderRadius:3},
+      ]
+    },
+    options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}},
+      scales:{y:{ticks:{callback:v=>'₹'+v+' Cr'}}}}
+  });
+
+  new Chart(document.getElementById('crisisHistChart'), {
+    type:'line',
+    data:{
+      labels:['FY14','FY15','FY16','FY17','FY18','FY19','FY20','FY21','FY22','FY23','FY24'],
+      datasets:[
+        {label:'Crisis Spend (₹K Cr)',data:[12.4,28.8,14.2,22.6,18.4,16.8,42.6,184.2,38.4,28.8,24.2],borderColor:'#E53E3E',backgroundColor:'rgba(229,62,62,.08)',tension:.4,fill:true,borderWidth:2,pointBackgroundColor:'#E53E3E'},
+        {label:'Recovery Index',data:[68,54,72,61,74,78,62,48,72,76,82],borderColor:'#27AE60',tension:.4,borderWidth:2,pointBackgroundColor:'#27AE60',borderDash:[5,3]},
+      ]
+    },
+    options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}},
+      scales:{y:{title:{display:true,text:'₹K Cr / Recovery Score (0-100)'}}}}
+  });
+}
+
+function activateCrisisMode(type) {
+  const res = document.getElementById('crisis-mode-result');
+  const configs = {
+    flood:{title:'🌊 FLOOD EMERGENCY PROTOCOL ACTIVATED',color:'#1A56DB',amount:'₹18,400 Cr',
+      items:['NDRF reserves unlocked: ₹8,400 Cr','SDRF top-up initiated: ₹6,200 Cr','MGNREGS surge for affected districts: ₹2,800 Cr','PMGSY emergency road repair: ₹1,000 Cr'],
+      affected:'Northeast India, Coastal Odisha, Bihar — 14 districts',from:'Infrastructure maintenance, non-critical capex (₹3,200 Cr)'},
+    pandemic:{title:'🦠 PANDEMIC PREPAREDNESS PROTOCOL ACTIVATED',color:'#7B1FA2',amount:'₹28,600 Cr',
+      items:['PM CARE Fund deployment: ₹9,840 Cr','Vaccine procurement reserve: ₹8,200 Cr','ICU surge capacity (50K beds): ₹6,800 Cr','Ration extension (PMGKAY): ₹3,760 Cr'],
+      affected:'National — All States and UTs',from:'Non-essential events, state contingencies, deferred capital projects'},
+    drought:{title:'☀ DROUGHT RESPONSE PROTOCOL ACTIVATED',color:'#E65100',amount:'₹12,800 Cr',
+      items:['MGNREGS surge allocation: ₹4,200 Cr','PM-KISAN emergency installment: ₹3,600 Cr','Irrigation emergency fund: ₹2,800 Cr','Drinking water (Jal Jeevan surge): ₹2,200 Cr'],
+      affected:'Marathwada, Bundelkhand, North Karnataka — 22 districts',from:'Non-critical rural development schemes, deferred urban projects'},
+  };
+  const c = configs[type];
+  res.style.display = 'block';
+  res.innerHTML = `<div style="background:linear-gradient(135deg,${c.color}22,${c.color}11);border:2px solid ${c.color};border-radius:12px;padding:20px 24px">
+    <div style="font-size:16px;font-weight:700;color:${c.color};margin-bottom:12px">${c.title}</div>
+    <div class="grid3" style="margin-bottom:16px">
+      <div style="background:#fff;border-radius:8px;padding:14px;border:1px solid var(--border)">
+        <div style="font-size:11px;color:var(--text-light);text-transform:uppercase;font-weight:600;margin-bottom:4px">Total Mobilized</div>
+        <div style="font-family:'Playfair Display',serif;font-size:22px;color:var(--navy)">${c.amount}</div>
+      </div>
+      <div style="background:#fff;border-radius:8px;padding:14px;border:1px solid var(--border)">
+        <div style="font-size:11px;color:var(--text-light);text-transform:uppercase;font-weight:600;margin-bottom:4px">Affected Area</div>
+        <div style="font-size:12px;color:var(--text-dark);line-height:1.5">${c.affected}</div>
+      </div>
+      <div style="background:#fff;border-radius:8px;padding:14px;border:1px solid var(--border)">
+        <div style="font-size:11px;color:var(--text-light);text-transform:uppercase;font-weight:600;margin-bottom:4px">Sourced From</div>
+        <div style="font-size:12px;color:var(--text-dark);line-height:1.5">${c.from}</div>
+      </div>
+    </div>
+    <div style="font-size:12px;font-weight:600;color:var(--text-mid);text-transform:uppercase;letter-spacing:.5px;margin-bottom:8px">Reallocation Breakdown:</div>
+    <div style="display:flex;flex-direction:column;gap:6px">
+      ${c.items.map(item => `<div style="display:flex;align-items:center;gap:8px;font-size:13px;color:var(--text-dark);background:#fff;padding:8px 12px;border-radius:6px;border:1px solid var(--border)"><span style="color:${c.color};font-weight:600">✓</span> ${item}</div>`).join('')}
+    </div>
+  </div>`;
+}
+
+// ═══════════════════════════════════════════════
+// GAZETTE
+// ═══════════════════════════════════════════════
+let gazetteInit = false;
+function initGazette() {
+  if(gazetteInit) return; gazetteInit = true;
+  initRankings();
+  initProjChart();
+}
+
+function switchGazetteTab(name, btn) {
+  ['advisor','rankings','reports'].forEach(t => {
+    const el = document.getElementById('gz-'+t);
+    if(el) el.style.display = 'none';
+  });
+  document.getElementById('gz-'+name).style.display = 'block';
+  document.querySelectorAll('#gazette-subtabs .subtab').forEach(b => b.classList.remove('active'));
+  if(btn) btn.classList.add('active');
+}
+
+function initProjChart() {
+  const ctx = document.getElementById('projChart');
+  if(!ctx || ctx._init) return; ctx._init = true;
+  new Chart(ctx, {
+    type:'line',
+    data:{
+      labels:['FY25','FY26','FY27','FY28','FY29','FY30'],
+      datasets:[
+        {label:'Baseline',data:[48.2,51.4,54.9,58.7,62.8,67.2],borderColor:'#888',borderDash:[5,3],tension:.4,pointBackgroundColor:'#888',borderWidth:1.5},
+        {label:'AI-Optimised',data:[48.2,52.8,57.4,63.2,70.1,78.3],borderColor:'#FF8C00',backgroundColor:'rgba(255,140,0,.07)',tension:.4,fill:true,pointBackgroundColor:'#FF8C00',borderWidth:2}
+      ]
+    },
+    options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}},
+      scales:{y:{ticks:{callback:v=>'₹'+v+'L Cr'}}}}
+  });
+}
+
+const rankingsData = [
+  {state:'Kerala',util:94,outcome:91,composite:92.8,trend:'+2.1'},
+  {state:'Gujarat',util:92,outcome:87,composite:89.6,trend:'+1.4'},
+  {state:'Tamil Nadu',util:91,outcome:88,composite:89.2,trend:'+0.8'},
+  {state:'Karnataka',util:90,outcome:86,composite:88.0,trend:'+1.2'},
+  {state:'Maharashtra',util:89,outcome:84,composite:86.8,trend:'-0.3'},
+  {state:'Himachal Pradesh',util:88,outcome:85,composite:86.4,trend:'+2.8'},
+  {state:'Punjab',util:87,outcome:82,composite:84.2,trend:'+0.6'},
+  {state:'Andhra Pradesh',util:87,outcome:81,composite:83.8,trend:'+1.8'},
+  {state:'Uttar Pradesh',util:82,outcome:71,composite:76.4,trend:'+3.2'},
+  {state:'Bihar',util:74,outcome:64,composite:68.8,trend:'+2.4'},
+];
+
+function initRankings() {
+  const tbody = document.getElementById('rankingsTable');
+  if(!tbody || tbody.innerHTML) return;
+  rankingsData.forEach((r, i) => {
+    const rankClass = i===0?'rank-1':i===1?'rank-2':i===2?'rank-3':'rank-n';
+    tbody.innerHTML += `<tr>
+      <td><div class="rank-badge ${rankClass}">${i+1}</div></td>
+      <td><strong>${r.state}</strong></td>
+      <td><div class="progress-bar"><div class="progress-fill" style="width:${r.util}%;background:${r.util>88?'#138808':'#FF8C00'}"></div></div></td>
+      <td>${r.outcome}/100</td>
+      <td><span class="num-mono" style="font-weight:600">${r.composite}</span></td>
+      <td><span style="color:${r.trend.startsWith('+')?'#27AE60':'#E53E3E'};font-weight:600">${r.trend}</span></td>
+    </tr>`;
+  });
+  new Chart(document.getElementById('rankingsChart'), {
+    type:'bar',
+    data:{
+      labels:rankingsData.map(r=>r.state),
+      datasets:[{
+        data:rankingsData.map(r=>r.composite),
+        backgroundColor:rankingsData.map((r,i)=>i<3?'#FF8C00':i<6?'#0B1F3A':'#DDE4F0'),
+        borderRadius:4
+      }]
+    },
+    options:{responsive:true,maintainAspectRatio:false,indexAxis:'y',plugins:{legend:{display:false}},
+      scales:{x:{min:50,max:100}}}
+  });
+}
+
+// ═══════════════════════════════════════════════
+// AI CHAT
+// ═══════════════════════════════════════════════
+const aiResponses = {
+  'healthcare': 'Based on our ensemble model analysis, healthcare allocation for FY2026-27 should target ₹1,14,000 Cr — a 25.3% increase. This brings India to 2.1% of GDP, narrowing the gap with the WHO recommendation of 5%. Priority sub-sectors: district hospitals (42%), primary care (31%), digital health (14%), medical education (13%). Confidence: 87%.',
+  'subsidy': 'Fiscal risk analysis identifies high concern in power subsidies (₹1.8L Cr across states). The model classifies 8 state governments as "fiscally stressed" due to freebie commitments exceeding 3.2% of GSDP. Recommended action: DBT-link all power subsidies within 18 months. Projected savings: ₹42,000 Cr annually with maintained social coverage.',
+  'state': 'States requiring emergency budget top-up based on need-gap analysis: Bihar (−24% below per-capita need), Jharkhand (−21%), Uttar Pradesh (−18%), Manipur (−15%), Nagaland (−14%). Combined gap: ₹38,400 Cr. Model recommends a needs-weighted Finance Commission supplemental to address acute shortfalls in health and education.',
+  'education': 'POLICY BRIEF — EDUCATION FUNDING FY2026-27: Current allocation: 2.6% of GDP. NEP 2020 target: 6% of GDP. Recommended increment: +₹48,000 Cr phased over 3 years. Priority: (1) School infrastructure in aspirational districts ₹18,000 Cr, (2) Teacher capacity building ₹12,000 Cr, (3) Digital learning infrastructure ₹10,000 Cr, (4) Higher education research ₹8,000 Cr. Projected impact: Gross Enrolment Ratio +4.2%, Dropout Rate −3.8% over 5 years.',
+  'default': 'I have analyzed your query against the budget database and policy models. For the most precise analysis, try asking about: specific sector allocations, state-level comparisons, fiscal deficit scenarios, or requesting a policy brief. My models cover all 48.2L Cr of Union Budget FY2024-25 with 742 district-level data points.'
+};
+
+function sendAIMessage() {
+  const input = document.getElementById('ai-input');
+  const body = document.getElementById('ai-chat-body');
+  const msg = input.value.trim();
+  if(!msg) return;
+
+  body.innerHTML += `<div class="ai-msg user">${msg}</div>`;
+  input.value = '';
+  body.scrollTop = body.scrollHeight;
+
+  setTimeout(() => {
+    const lower = msg.toLowerCase();
+    let response = aiResponses.default;
+    if(lower.includes('health')) response = aiResponses.healthcare;
+    else if(lower.includes('subsid') || lower.includes('freebie') || lower.includes('fiscal risk')) response = aiResponses.subsidy;
+    else if(lower.includes('state') || lower.includes('emergency') || lower.includes('gap')) response = aiResponses.state;
+    else if(lower.includes('educat')) response = aiResponses.education;
+
+    body.innerHTML += `<div class="ai-msg bot">${response}</div>`;
+    body.scrollTop = body.scrollHeight;
+  }, 900);
+}
+
+function setAIPrompt(text) {
+  const input = document.getElementById('ai-input');
+  if(input) { input.value = text; input.focus(); }
+}
+
+// ═══════════════════════════════════════════════
+// REPORT GENERATION
+// ═══════════════════════════════════════════════
+function generateReport() {
+  const cont = document.getElementById('gazette-docs-list');
+  const now = new Date().toLocaleDateString('en-IN',{day:'2-digit',month:'short',year:'numeric'});
+  cont.innerHTML = `<div class="alert alert-success" style="margin-bottom:16px">
+    <span>✓</span><div><strong>Report Generated Successfully.</strong> The AI Policy Advisor has compiled a 148-page dignitary-grade PDF report. Digital signature applied. Ready for cabinet distribution.</div>
+  </div>
+  <div class="gazette-doc">
+    <div style="display:flex;align-items:center;gap:14px">
+      <div class="gazette-icon">📄</div>
+      <div><div class="gazette-title">AI-Generated Budget Analysis Report — ${now}</div><div class="gazette-meta">148 pages · CAB-RESTRICTED · Signed by BharatAI v2.4</div></div>
+    </div>
+    <div class="gazette-actions">
+      <button class="btn btn-sm btn-primary" onclick="alert('Downloading...')">↓ Download PDF</button>
+      <button class="btn btn-sm btn-outline" onclick="alert('Shared to Cabinet portal')">📤 Share</button>
+    </div>
+  </div>` + cont.innerHTML;
+}
+
+function downloadReport() {
+  alert('Downloading gazette report. In production, this generates a signed PDF via the Ministry portal.');
+}
+</script>
+</body>
+</html>
